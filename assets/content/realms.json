@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ramayana",
+    "order": 1,
+    "title": {
+      "en": "Ramayana",
+      "hi": "रामायण",
+      "pa": "ਰਾਮਾਇਣ"
+    },
+    "subtitle": {
+      "en": "The journey to Lanka"
+    },
+    "icon": "bow",
+    "color": "#FDE7E3",
+    "plannedChapters": 6,
+    "isComingSoon": false
+  },
+  {
+    "id": "mahabharata",
+    "order": 2,
+    "title": {
+      "en": "Mahabharata",
+      "hi": "महाभारत",
+      "pa": "ਮਹਾਂਭਾਰਤ"
+    },
+    "subtitle": {
+      "en": "Arjuna and his brothers"
+    },
+    "icon": "wheel",
+    "color": "#FDF1D6",
+    "plannedChapters": 8,
+    "isComingSoon": false
+  },
+  {
+    "id": "sakhis",
+    "order": 3,
+    "title": {
+      "en": "Sakhis of Guru Nanak Dev Ji",
+      "hi": "गुरु नानक देव जी की साखियाँ",
+      "pa": "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀਆਂ ਸਾਖੀਆਂ"
+    },
+    "subtitle": {
+      "en": "Stories from Guru Ji's travels"
+    },
+    "icon": "fields",
+    "color": "#DCF1EA",
+    "plannedChapters": 7,
+    "isComingSoon": false
+  },
+  {
+    "id": "panchatantra",
+    "order": 4,
+    "title": {
+      "en": "Panchatantra",
+      "hi": "पंचतंत्र",
+      "pa": "ਪੰਚਤੰਤਰ"
+    },
+    "icon": "lock",
+    "color": "#E6EBEA",
+    "plannedChapters": 0,
+    "isComingSoon": true
+  },
+  {
+    "id": "jataka",
+    "order": 5,
+    "title": {
+      "en": "Jataka tales",
+      "hi": "जातक कथाएँ",
+      "pa": "ਜਾਤਕ ਕਥਾਵਾਂ"
+    },
+    "icon": "lock",
+    "color": "#E6EBEA",
+    "plannedChapters": 0,
+    "isComingSoon": true
+  }
+]

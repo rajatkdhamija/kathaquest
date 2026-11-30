@@ -25,7 +25,25 @@ The app runs without Firebase: it keeps everything on the device and shows
 6. Run the app. In a debug build the quest map should now say "Signed in to Firebase",
    and Authentication › Users shows one anonymous user.
 
-Firestore rules, App Check, Crashlytics, Remote Config and Analytics are added in later build steps.
+7. Publish the Firestore rules and upload the seed stories:
+
+   ```sh
+   firebase deploy --only firestore:rules
+   cd tool/seed && npm install
+   gcloud auth application-default login        # as the studio account
+   GOOGLE_CLOUD_QUOTA_PROJECT=moonpip-kathaquest node seed_firestore.mjs
+   ```
+
+   The quest map (debug builds) shows "Content: 5 realms, 2 chapters, 2 cards".
+
+App Check, Crashlytics, Remote Config and Analytics are added in later build steps.
+
+## Story review
+
+Release builds only show chapters whose `reviewedBy` and `reviewedOn` are set.
+After a subject expert checks a chapter, fill in both fields in
+`assets/content/chapters.json` and run the seed script again. Debug builds show
+every chapter, so stories can be tried before review.
 
 ## 2. Later steps
 

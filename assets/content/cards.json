@@ -1,0 +1,24 @@
+[
+  {
+    "id": "gilhari",
+    "realmId": "ramayana",
+    "order": 104,
+    "name": {
+      "en": "Gilhari, the helpful squirrel",
+      "hi": "गिलहरी",
+      "pa": "ਗਲਹਿਰੀ"
+    },
+    "art": "cards/gilhari.svg"
+  },
+  {
+    "id": "lalo-roti",
+    "realmId": "sakhis",
+    "order": 301,
+    "name": {
+      "en": "Bhai Lalo's roti",
+      "hi": "भाई लालो की रोटी",
+      "pa": "ਭਾਈ ਲਾਲੋ ਦੀ ਰੋਟੀ"
+    },
+    "art": "cards/lalo-roti.svg"
+  }
+]

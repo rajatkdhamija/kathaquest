@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/storage/key_value_store.dart';
+import '../features/content/data/content_repository.dart';
+import '../features/content/domain/content_models.dart';
 
 /// How this build is wired, decided once at start-up.
 final class AppEnvironment {
@@ -29,3 +31,8 @@ final keyValueStoreProvider = Provider<KeyValueStore>((ref) => _notOverridden('k
 
 /// Resolves once sign-in finishes. Screens never wait on it to start.
 final accountProvider = FutureProvider<Account>((ref) => _notOverridden('accountProvider'));
+
+final contentRepositoryProvider = Provider<ContentRepository>((ref) => BundledContentRepository());
+
+/// Every realm, chapter and card. Refresh with `ref.invalidate(contentProvider)`.
+final contentProvider = FutureProvider<ContentLibrary>((ref) => ref.watch(contentRepositoryProvider).load());

@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/services/auth_service.dart';
 import '../core/storage/key_value_store.dart';
+import '../features/content/data/content_repository.dart';
 import '../firebase_options.dart';
 import 'katha_app.dart';
 import 'providers.dart';
@@ -28,6 +29,8 @@ Future<void> bootstrap() async {
 
   final store = await SharedPreferencesStore.open();
   final firebaseReady = await _initFirebase();
+  // Debug builds also show chapters still waiting for an expert review.
+  final bundledContent = BundledContentRepository(includeUnreviewed: kDebugMode);
 
   runApp(
     ProviderScope(
@@ -35,6 +38,11 @@ Future<void> bootstrap() async {
         environmentProvider.overrideWithValue(AppEnvironment(firebaseReady: firebaseReady)),
         keyValueStoreProvider.overrideWithValue(store),
         accountProvider.overrideWith((ref) => _signIn(store, firebaseReady: firebaseReady)),
+        contentRepositoryProvider.overrideWithValue(
+          firebaseReady
+              ? FirestoreContentRepository(FirebaseFirestore.instance, bundledContent, includeUnreviewed: kDebugMode)
+              : bundledContent,
+        ),
       ],
       child: const KathaApp(),
     ),

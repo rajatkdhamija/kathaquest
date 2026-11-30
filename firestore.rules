@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Katha Quest. Parents own their data; content is read-only for every
+// signed-in (including anonymous) user and is written only by the seed
+// script, which uses the Admin SDK and bypasses these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /content/{kind}/items/{itemId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Child profiles, progress and cards get field checks in step 5.
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+  }
+}

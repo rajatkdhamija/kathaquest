@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kathaquest/app/katha_app.dart';
 import 'package:kathaquest/app/providers.dart';
 import 'package:kathaquest/core/storage/key_value_store.dart';
+import 'package:kathaquest/features/content/data/content_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,6 +12,7 @@ void main() {
       environmentProvider.overrideWithValue(const AppEnvironment(firebaseReady: false)),
       keyValueStoreProvider.overrideWithValue(MemoryStore()),
       accountProvider.overrideWith((ref) async => const Account(uid: 'local-test', isCloud: false)),
+      contentRepositoryProvider.overrideWithValue(BundledContentRepository(includeUnreviewed: true)),
     ],
     child: const KathaApp(),
   );
@@ -20,6 +22,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Choose your quest'), findsOneWidget);
     expect(find.text('Saving on this device (Firebase not connected)'), findsOneWidget);
+    expect(find.text('Content: 5 realms, 2 chapters, 2 cards'), findsOneWidget);
 
     await tester.tap(find.text('Cards'));
     await tester.pumpAndSettle();

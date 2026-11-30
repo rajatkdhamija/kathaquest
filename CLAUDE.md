@@ -117,9 +117,11 @@ Bottom tabs: Quests, Cards, Parent.
 - `users/{uid}/children/{childId}`: name, ageMode, language, stars, level, traditions[]
 - `users/{uid}/children/{childId}/progress/{chapterId}`: status, scenesDone, completedAt
 - `users/{uid}/children/{childId}/cards/{cardId}`: foundAt
-- `content/realms/{realmId}`: title, icon, order, isComingSoon
-- `content/chapters/{chapterId}`: story JSON above
-- `content/cards/{cardId}`: name, art, realmId
+- `content/realms/items/{realmId}`: title, subtitle, icon, color, order, plannedChapters, isComingSoon
+- `content/chapters/items/{chapterId}`: story JSON above
+- `content/cards/items/{cardId}`: name, art, realmId, order
+- Bundled copies live in `assets/content/{realms,chapters,cards}.json` (first launch works offline); `tool/seed/seed_firestore.mjs` uploads them
+- A scene may add `textGentle` (a softer telling for gentle mode). Chapters with no `reviewedBy`/`reviewedOn` are hidden in release builds
 
 ## Kids and store compliance (must follow)
 

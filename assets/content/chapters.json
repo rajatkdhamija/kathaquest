@@ -1,0 +1,295 @@
+[
+  {
+    "id": "ramayana-04-setu",
+    "realmId": "ramayana",
+    "order": 4,
+    "title": {
+      "en": "Building the bridge",
+      "hi": "पुल बनाना",
+      "pa": "ਪੁਲ ਬਣਾਉਣਾ"
+    },
+    "isFree": false,
+    "ageModes": [
+      "gentle",
+      "full"
+    ],
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "scenes": [
+      {
+        "id": "s1",
+        "art": "rive/ramayana/setu.riv",
+        "artState": "shore",
+        "audio": {
+          "en": "audio/en/ramayana-04-setu-s1.mp3"
+        },
+        "text": {
+          "en": "Ram, Lakshman and the vanara army reach the edge of the sea. Far across the water is Lanka, where Ravana is keeping Sita. There is no boat big enough for a whole army."
+        },
+        "choice": {
+          "question": {
+            "en": "What does Ram do first?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Tell everyone to swim across"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The sea is far too wide to swim, even for strong vanaras. Ram tried another way first."
+              }
+            },
+            {
+              "text": {
+                "en": "Pray to Samudra, the god of the ocean"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Ram sat by the shore and prayed to the ocean for three days."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "art": "rive/ramayana/setu.riv",
+        "artState": "samudra",
+        "audio": {
+          "en": "audio/en/ramayana-04-setu-s2.mp3"
+        },
+        "text": {
+          "en": "Ram prays for three days, but the waves do not answer. At last Ram lifts his bow, and Samudra, the god of the ocean, rises from the water. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\""
+        },
+        "textGentle": {
+          "en": "Ram prays to the ocean for three days. Then Samudra, the god of the ocean, rises from the waves. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\""
+        }
+      },
+      {
+        "id": "s3",
+        "art": "rive/ramayana/setu.riv",
+        "artState": "building",
+        "audio": {
+          "en": "audio/en/ramayana-04-setu-s3.mp3"
+        },
+        "text": {
+          "en": "The vanaras carry rocks and whole trees to the sea, and Nala shows them where each one goes. In many tellings they write Ram's name on every stone, and the stones float."
+        }
+      },
+      {
+        "id": "s4",
+        "art": "rive/ramayana/setu.riv",
+        "artState": "squirrel_idle",
+        "audio": {
+          "en": "audio/en/ramayana-04-setu-s4.mp3"
+        },
+        "text": {
+          "en": "The vanaras are carrying huge rocks to build the bridge across the sea to Lanka. A tiny squirrel watches from the shore. How can she help?"
+        },
+        "choice": {
+          "question": {
+            "en": "How can she help?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Carry a big rock like the vanaras"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Too heavy for a squirrel! Think of something only a small animal could do."
+              }
+            },
+            {
+              "text": {
+                "en": "Roll in the sand, then shake it between the stones"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "That is exactly what she did! Ram stroked her back gently, and the story says that is why squirrels have stripes."
+              }
+            },
+            {
+              "text": {
+                "en": "Go home, she is too small to matter"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Even small help matters in this story. Try again."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "art": "rive/ramayana/setu.riv",
+        "artState": "bridge_done",
+        "audio": {
+          "en": "audio/en/ramayana-04-setu-s5.mp3"
+        },
+        "text": {
+          "en": "In five days the bridge reaches all the way to Lanka. The whole army walks across the sea, ready to bring Sita home."
+        }
+      }
+    ],
+    "reward": {
+      "cardId": "gilhari",
+      "value": {
+        "name": {
+          "en": "Seva"
+        },
+        "meaning": {
+          "en": "Helping, even when your help is small"
+        }
+      },
+      "talkPrompt": {
+        "en": "When did you help someone, even in a small way?"
+      },
+      "stars": 40
+    }
+  },
+  {
+    "id": "sakhis-01-bhai-lalo",
+    "realmId": "sakhis",
+    "order": 1,
+    "title": {
+      "en": "Bhai Lalo's roti",
+      "hi": "भाई लालो की रोटी",
+      "pa": "ਭਾਈ ਲਾਲੋ ਦੀ ਰੋਟੀ"
+    },
+    "isFree": true,
+    "ageModes": [
+      "gentle",
+      "full"
+    ],
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "scenes": [
+      {
+        "id": "s1",
+        "art": "rive/sakhis/lalo.riv",
+        "artState": "lalo_home",
+        "audio": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s1.mp3"
+        },
+        "text": {
+          "en": "Guru Nanak Dev Ji and his companion Bhai Mardana come to the town of Saidpur. Guru Ji stays in the small home of Bhai Lalo, a carpenter who earns his living by honest, hard work."
+        }
+      },
+      {
+        "id": "s2",
+        "art": "rive/sakhis/lalo.riv",
+        "artState": "feast_hall",
+        "audio": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s2.mp3"
+        },
+        "text": {
+          "en": "Malik Bhago, a rich official of the town, is holding a grand feast. He invites every holy person in Saidpur, and he sends an invitation to Guru Ji too."
+        }
+      },
+      {
+        "id": "s3",
+        "art": "rive/sakhis/lalo.riv",
+        "artState": "two_meals",
+        "audio": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s3.mp3"
+        },
+        "text": {
+          "en": "Guru Nanak Dev Ji does not go to the feast. Bhai Lalo offers simple rotis made from his own honest work. Which food does Guru Ji choose?"
+        },
+        "choice": {
+          "question": {
+            "en": "Which food does Guru Ji choose?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Malik Bhago's grand feast"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Guru Ji did not go to the feast. Think about how each meal was earned."
+              }
+            },
+            {
+              "text": {
+                "en": "Bhai Lalo's simple roti"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Guru Ji ate with Bhai Lalo, because his roti was earned by honest work."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "s4",
+        "art": "rive/sakhis/lalo.riv",
+        "artState": "roti_milk",
+        "audio": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s4.mp3"
+        },
+        "text": {
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from the roti. Blood drips from the rich food, because it was taken unfairly from poor people."
+        },
+        "textGentle": {
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from the roti, a sign that it was earned honestly. The rich food shows that it was taken unfairly from poor people."
+        },
+        "choice": {
+          "question": {
+            "en": "What did the milk from the roti show?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "That Bhai Lalo kept a cow"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It was a sign, not cooking! Think about how the roti was earned."
+              }
+            },
+            {
+              "text": {
+                "en": "That the roti was earned honestly"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Food earned by honest work is pure, like milk."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "s5",
+        "art": "rive/sakhis/lalo.riv",
+        "artState": "saidpur_dawn",
+        "audio": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s5.mp3"
+        },
+        "text": {
+          "en": "Malik Bhago understands. He asks for forgiveness and promises to earn his living honestly and share with people in need."
+        }
+      }
+    ],
+    "reward": {
+      "cardId": "lalo-roti",
+      "value": {
+        "name": {
+          "en": "Honest work"
+        },
+        "meaning": {
+          "en": "Kirat karni: earning by honest work"
+        }
+      },
+      "talkPrompt": {
+        "en": "What is something you earned by working hard?"
+      },
+      "stars": 40
+    }
+  }
+]
