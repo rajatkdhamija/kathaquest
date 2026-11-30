@@ -114,9 +114,10 @@ Bottom tabs: Quests, Cards, Parent.
 ## Data model (Firestore)
 
 - `users/{uid}`: parent account (anonymous auth, upgradeable to Google/Apple sign-in)
-- `users/{uid}/children/{childId}`: name, ageMode, language, stars, level, traditions[]
+- `users/{uid}/children/{childId}`: name, ageMode, language, stars, level, hiddenRealms[] (traditions a parent turned off)
 - `users/{uid}/children/{childId}/progress/{chapterId}`: status, scenesDone, completedAt
 - `users/{uid}/children/{childId}/cards/{cardId}`: foundAt
+- Profiles and progress are saved on the device first and mirrored to Firestore (`SyncedChildRepository`); a new install restores from Firestore
 - `content/realms/items/{realmId}`: title, subtitle, icon, color, order, plannedChapters, isComingSoon
 - `content/chapters/items/{chapterId}`: story JSON above
 - `content/cards/items/{cardId}`: name, art, realmId, order

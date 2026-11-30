@@ -21,6 +21,8 @@ dependencies:
   shared_preferences: ^2.5.6
   just_audio: ^0.10.6
   flutter_svg: ^2.5.1
+  purchases_flutter: ^12.0.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -30,6 +32,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/cards/
     - assets/content/
     - assets/icons/
     - assets/scenes/ramayana-04-setu/

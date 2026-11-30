@@ -140,3 +140,17 @@ List<Json> mergeById(List<Json> bundled, List<Json> live) {
   }
   return merged.values.toList();
 }
+
+/// Firestore content needs a signed-in account (see firestore.rules). Until
+/// sign-in works this uses the bundled copy, instead of waiting for Firestore
+/// requests that will be refused.
+final class AccountContentRepository implements ContentRepository {
+  AccountContentRepository(this._isSignedIn, {required this.cloud, required this.device});
+
+  final Future<bool> _isSignedIn;
+  final ContentRepository cloud;
+  final ContentRepository device;
+
+  @override
+  Future<ContentLibrary> load() async => await _isSignedIn ? cloud.load() : device.load();
+}

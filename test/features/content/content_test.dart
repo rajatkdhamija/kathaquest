@@ -41,6 +41,23 @@ void main() {
       }
     });
 
+    test('scene text never repeats its question, so it is not read twice', () {
+      for (final chapter in library.chapters) {
+        for (final scene in chapter.scenes) {
+          final question = scene.choice?.question.en;
+          if (question == null) continue;
+          expect(scene.text.en, isNot(contains(question)), reason: '${chapter.id}/${scene.id}');
+          expect(scene.text.en.trimRight().endsWith('?'), isFalse, reason: '${chapter.id}/${scene.id}');
+        }
+      }
+    });
+
+    test('content waits for sign-in before using Firestore', () async {
+      final device = BundledContentRepository(includeUnreviewed: true);
+      final offline = AccountContentRepository(Future.value(false), cloud: _Throwing(), device: device);
+      expect((await offline.load()).chapters, hasLength(2));
+    });
+
     test('the first chapter of a realm is free', () {
       for (final realm in library.realms) {
         final first = library.chaptersOf(realm.id).firstOrNull;
@@ -155,4 +172,9 @@ void main() {
       );
     });
   });
+}
+
+final class _Throwing implements ContentRepository {
+  @override
+  Future<ContentLibrary> load() => throw StateError('Firestore should not be used before sign-in');
 }

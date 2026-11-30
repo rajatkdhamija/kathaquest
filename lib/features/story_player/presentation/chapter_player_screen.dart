@@ -13,16 +13,14 @@ import '../../../core/widgets/async_body.dart';
 import '../../../core/widgets/katha_button.dart';
 import '../../../core/widgets/katha_widgets.dart';
 import '../../content/domain/content_models.dart';
+import '../../reward/presentation/reward_screen.dart';
 import '../domain/chapter_run.dart';
 
-/// What happens when a child finishes a chapter. Set by the app (reward
-/// screen and progress saving); tests can watch it.
+/// What happens when a child finishes a chapter: save progress and show the
+/// reward. Tests can replace it.
 typedef ChapterFinished = Future<void> Function(BuildContext context, WidgetRef ref, ChapterRun run);
 
-final chapterFinishedProvider = Provider<ChapterFinished>(
-  (ref) =>
-      (context, ref, run) async => goBack(context),
-);
+final chapterFinishedProvider = Provider<ChapterFinished>((ref) => finishChapter);
 
 /// Plays a chapter scene by scene: picture, Listen, narration text, and the
 /// scene's question with feedback.
@@ -135,6 +133,7 @@ class _ChapterPlayerState extends ConsumerState<ChapterPlayer> {
       _run = _run.next();
       _noAudio = false;
     });
+    unawaited(ref.read(progressProvider.notifier).saveScene(widget.chapter, _run.sceneIndex).catchError((Object _) {}));
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 

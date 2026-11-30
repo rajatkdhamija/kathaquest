@@ -5,13 +5,18 @@ import '../core/services/media_resolver.dart';
 import '../core/storage/key_value_store.dart';
 import '../features/content/data/content_repository.dart';
 import '../features/content/domain/content_models.dart';
+import '../features/paywall/data/purchases_service.dart';
+import '../features/profile/data/child_repository.dart';
 
 /// How this build is wired, decided once at start-up.
 final class AppEnvironment {
-  const AppEnvironment({required this.firebaseReady});
+  const AppEnvironment({required this.firebaseReady, this.usesFakeStore = false});
 
   /// Firebase is configured and initialised.
   final bool firebaseReady;
+
+  /// No RevenueCat key in a debug build: the pretend store is in use.
+  final bool usesFakeStore;
 }
 
 /// The parent account: a Firebase anonymous account, or a device-only id while
@@ -42,3 +47,10 @@ final contentProvider = FutureProvider<ContentLibrary>((ref) => ref.watch(conten
 final mediaResolverProvider = Provider<MediaResolver>((ref) => BundledMediaResolver());
 
 final audioServiceProvider = Provider<AudioService>((ref) => _notOverridden('audioServiceProvider'));
+
+final childRepositoryProvider = Provider<ChildRepository>((ref) => _notOverridden('childRepositoryProvider'));
+
+final purchasesServiceProvider = Provider<PurchasesService>((ref) => _notOverridden('purchasesServiceProvider'));
+
+/// The current time. Overridden in tests.
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);

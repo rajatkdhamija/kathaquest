@@ -8,7 +8,7 @@
       "hi": "गिलहरी",
       "pa": "ਗਲਹਿਰੀ"
     },
-    "art": "cards/gilhari.svg"
+    "art": "assets/cards/gilhari.svg"
   },
   {
     "id": "lalo-roti",
@@ -19,6 +19,6 @@
       "hi": "भाई लालो की रोटी",
       "pa": "ਭਾਈ ਲਾਲੋ ਦੀ ਰੋਟੀ"
     },
-    "art": "cards/lalo-roti.svg"
+    "art": "assets/cards/lalo-roti.svg"
   }
 ]

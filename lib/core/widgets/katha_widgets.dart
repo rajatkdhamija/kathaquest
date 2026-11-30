@@ -80,13 +80,16 @@ class ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(height),
-      child: LinearProgressIndicator(
-        value: value.clamp(0, 1),
-        minHeight: height,
-        color: color,
-        backgroundColor: AppColors.border,
+    // Decorative: the text beside each bar already says the progress.
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(height),
+        child: LinearProgressIndicator(
+          value: value.clamp(0, 1),
+          minHeight: height,
+          color: color,
+          backgroundColor: AppColors.border,
+        ),
       ),
     );
   }
@@ -121,6 +124,106 @@ class RealmIcon extends StatelessWidget {
       child: known.contains(icon)
           ? SvgPicture.asset(asset, width: size * 0.62, height: size * 0.62, excludeFromSemantics: true)
           : Icon(Icons.lock_rounded, color: AppColors.muted, size: size * 0.4),
+    );
+  }
+}
+
+/// A wrap of chips where exactly one is selected, as in the prototype.
+class ChoiceChips<T> extends StatelessWidget {
+  const ChoiceChips({
+    required this.values,
+    required this.selected,
+    required this.label,
+    required this.onSelected,
+    super.key,
+  });
+
+  final List<T> values;
+  final T selected;
+  final String Function(T value) label;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final value in values)
+          ChoiceChip(
+            label: Text(label(value)),
+            selected: value == selected,
+            onSelected: (_) => onSelected(value),
+            showCheckmark: false,
+            labelStyle: AppText.body(
+              15,
+              color: value == selected ? Colors.white : AppColors.text,
+              weight: FontWeight.w700,
+            ),
+            selectedColor: AppColors.secondary,
+            backgroundColor: AppColors.card,
+            side: BorderSide(color: value == selected ? AppColors.secondary : AppColors.border, width: 2),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            materialTapTargetSize: MaterialTapTargetSize.padded,
+          ),
+      ],
+    );
+  }
+}
+
+/// A collectible card: gold-to-vermilion frame when found, grey silhouette
+/// with "???" when not.
+class CollectibleCardTile extends StatelessWidget {
+  const CollectibleCardTile({required this.name, required this.art, required this.found, super.key});
+
+  final String name;
+  final String art;
+  final bool found;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: found ? name : 'Card not found yet',
+      excludeSemantics: true,
+      child: AspectRatio(
+        aspectRatio: 3 / 4,
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            gradient: found ? AppColors.cardFrame : null,
+            color: found ? null : AppColors.locked,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            children: [
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: found ? Colors.white : AppColors.lockedInner,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  padding: const EdgeInsets.all(10),
+                  child: found && isBundledSvg(art)
+                      ? SvgPicture.asset(art, excludeFromSemantics: true)
+                      : Icon(found ? Icons.star_rounded : Icons.lock_rounded, color: AppColors.muted, size: 28),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  found ? name : '???',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppText.display(13, color: found ? Colors.white : AppColors.muted),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

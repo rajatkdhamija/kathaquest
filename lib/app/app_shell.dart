@@ -1,12 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
+import '../features/parent_gate/parent_gate.dart';
+import 'app_state.dart';
 
-/// The three tabs: Quests, Cards, Parent.
-class AppShell extends StatelessWidget {
+/// The three tabs: Quests, Cards, Parent. Parent is behind the parent gate.
+class AppShell extends ConsumerWidget {
   const AppShell({required this.shell, super.key});
+
+  static const int parentTab = 2;
 
   final StatefulNavigationShell shell;
 
@@ -16,8 +21,17 @@ class AppShell extends StatelessWidget {
     (label: 'Parent', icon: Icons.shield_rounded),
   ];
 
+  Future<void> _select(BuildContext context, WidgetRef ref, int index) async {
+    if (index == parentTab && index != shell.currentIndex) {
+      if (!await requireParent(context, ref, allowRecent: true)) return;
+    } else if (shell.currentIndex == parentTab && index != parentTab) {
+      ref.read(parentGateProvider.notifier).lock();
+    }
+    shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: SafeArea(bottom: false, child: shell),
       bottomNavigationBar: DecoratedBox(
@@ -37,7 +51,7 @@ class AppShell extends StatelessWidget {
                       label: tab.label,
                       icon: tab.icon,
                       selected: index == shell.currentIndex,
-                      onTap: () => shell.goBranch(index, initialLocation: index == shell.currentIndex),
+                      onTap: () => _select(context, ref, index),
                     ),
                   ),
               ],

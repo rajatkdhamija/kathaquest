@@ -15,9 +15,36 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Child profiles, progress and cards get field checks in step 5.
-    match /users/{uid}/{document=**} {
+    match /users/{uid} {
       allow read, write: if isOwner(uid);
+
+      // COPPA / GDPR-K: a child profile holds a first name, an age mode, a
+      // narration language and learning stats. Nothing else is accepted.
+      match /children/{childId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['name', 'ageMode', 'language', 'stars', 'level', 'hiddenRealms'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.ageMode in ['gentle', 'full']
+          && request.resource.data.language in ['en', 'hi', 'pa']
+          && request.resource.data.stars is int
+          && request.resource.data.stars >= 0;
+
+        match /progress/{chapterId} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid)
+            && request.resource.data.keys().hasOnly(['status', 'scenesDone', 'completedAt'])
+            && request.resource.data.status in ['started', 'completed']
+            && request.resource.data.scenesDone is int;
+        }
+
+        match /cards/{cardId} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid) && request.resource.data.keys().hasOnly(['foundAt']);
+        }
+      }
     }
   }
 }

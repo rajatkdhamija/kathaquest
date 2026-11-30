@@ -88,7 +88,7 @@
           "en": "audio/en/ramayana-04-setu-s4.mp3"
         },
         "text": {
-          "en": "The vanaras are carrying huge rocks to build the bridge across the sea to Lanka. A tiny squirrel watches from the shore. How can she help?"
+          "en": "The vanaras are carrying huge rocks to build the bridge across the sea to Lanka. A tiny squirrel watches from the shore. She wants to help too."
         },
         "choice": {
           "question": {
@@ -204,7 +204,7 @@
           "en": "audio/en/sakhis-01-bhai-lalo-s3.mp3"
         },
         "text": {
-          "en": "Guru Nanak Dev Ji does not go to the feast. Bhai Lalo offers simple rotis made from his own honest work. Which food does Guru Ji choose?"
+          "en": "Guru Nanak Dev Ji does not go to the feast. In Bhai Lalo's home there are only simple rotis, made from his own honest work."
         },
         "choice": {
           "question": {
@@ -241,10 +241,10 @@
           "en": "audio/en/sakhis-01-bhai-lalo-s4.mp3"
         },
         "text": {
-          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from the roti. Blood drips from the rich food, because it was taken unfairly from poor people."
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Blood drips from Malik Bhago's rich food, because it was taken unfairly from poor people."
         },
         "textGentle": {
-          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from the roti, a sign that it was earned honestly. The rich food shows that it was taken unfairly from poor people."
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Malik Bhago's rich food had been taken unfairly from poor people."
         },
         "choice": {
           "question": {
