@@ -1,0 +1,31 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/storage/key_value_store.dart';
+
+/// How this build is wired, decided once at start-up.
+final class AppEnvironment {
+  const AppEnvironment({required this.firebaseReady});
+
+  /// Firebase is configured and initialised.
+  final bool firebaseReady;
+}
+
+/// The parent account: a Firebase anonymous account, or a device-only id while
+/// Firebase is not connected.
+final class Account {
+  const Account({required this.uid, required this.isCloud});
+
+  final String uid;
+
+  /// Saved to Firestore (true) or only on this device (false).
+  final bool isCloud;
+}
+
+Never _notOverridden(String name) => throw UnimplementedError('$name is provided by bootstrap() or a test override');
+
+final environmentProvider = Provider<AppEnvironment>((ref) => _notOverridden('environmentProvider'));
+
+final keyValueStoreProvider = Provider<KeyValueStore>((ref) => _notOverridden('keyValueStoreProvider'));
+
+/// Resolves once sign-in finishes. Screens never wait on it to start.
+final accountProvider = FutureProvider<Account>((ref) => _notOverridden('accountProvider'));

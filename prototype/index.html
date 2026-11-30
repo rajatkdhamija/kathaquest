@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids App Prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Baloo+Paaji+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product review: three kids apps a founder clicks through and judges
+   IDEA a shipped-app review board, each app on its own colour field
+   PICTURE the live, clickable phone of the chosen app
+   COLOUR Akhar saffron + royal blue, Sapna midnight + moon yellow, Katha teal + vermilion + gold
+   TYPE Baloo 2 / Baloo Paaji 2 (Gurmukhi) display + Nunito text
+   LAYOUT tabs across the top, phone left + flow/earnings panel right; stacked under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121116);--ink:light-dark(#17151c,#f2f0f6);--mut:light-dark(#5b5866,#aaa6b6);--ln:light-dark(#e6e3ec,#2c2a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #4c8dff;outline-offset:2px}
+body[data-app=akhar]{--f:#ff9f1c;--fi:#1a1300;--ft:rgba(0,0,0,.08)}
+body[data-app=sapna]{--f:#1b1747;--fi:#f4f1ff;--ft:rgba(255,255,255,.08)}
+body[data-app=katha]{--f:#0f6b6b;--fi:#f3fbfa;--ft:rgba(255,255,255,.09)}
+.field{background:var(--f);color:var(--fi);transition:background .4s}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:18px}
+h1{font:800 clamp(32px,4.4vw,48px)/1.05 "Baloo 2",sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 20px;max-width:62ch;opacity:.85}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tab{text-align:left;border:2px solid transparent;background:var(--ft);border-radius:18px;padding:12px 16px;min-height:64px;color:var(--fi)}
+.tab b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif}
+.tab span{font-size:14px;opacity:.8}
+.tab.on{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.stage{padding-top:10px}
+.grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.phone{width:376px;height:772px;border-radius:52px;background:#0c0c10;padding:12px;box-shadow:0 0 0 2px #2a2a33,0 30px 60px -20px rgba(0,0,0,.45);position:sticky;top:16px}
+.pn{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(18px,2.6vw,30px)}
+.pn h2{font:800 36px/1.05 "Baloo 2",sans-serif;letter-spacing:-.02em;margin:0}
+.pn h3{font:800 20px/1.2 "Baloo 2",sans-serif;margin:24px 0 10px}
+.pitch{font-size:17px;margin:6px 0 2px}
+.aud{color:var(--mut);margin:0;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--ln);background:transparent;font-weight:700;font-size:14px}
+.flow button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{margin-top:14px;border-left:4px solid var(--f);padding:4px 0 4px 14px}
+.now b{font-size:17px}.now p{margin:2px 0 0;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:800;font-size:14px;color:var(--mut)}
+td.pr{white-space:nowrap;font-weight:800}
+.pn ul{margin:0;padding-left:18px}.pn li{margin:4px 0}
+.foot{font-size:14px;padding-top:0;color:color-mix(in srgb,var(--fi) 78%,transparent)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto;position:relative;top:0}}
+@media(max-width:600px){.tabs{grid-template-columns:minmax(0,1fr)}.tab{min-height:54px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:700}}
+@media(max-width:420px){.phone{width:100%;height:740px;border-radius:40px;padding:8px}}
+
+/* phone internals */
+.scr{position:relative;height:100%;border-radius:40px;overflow:hidden;background:var(--sb);color:var(--st);font:15px/1.45 Nunito,sans-serif}
+.scr.akhar{--sb:#fff7ea;--sc:#ffffff;--p:#ff8a00;--pi:#fff;--s:#1d3a8a;--a:#22a861;--st:#1c2340;--sm:#5d6585;--ln:#f0e2c8}
+.scr.sapna{--sb:#16133d;--sc:#262163;--p:#ffd166;--pi:#2a1d00;--s:#b8a9ff;--a:#ff8fab;--st:#f4f1ff;--sm:#bdb8e6;--ln:#3a3480}
+.scr.katha{--sb:#ffffff;--sc:#f1f6f5;--p:#e2442f;--pi:#fff;--s:#0f6b6b;--a:#f2b134;--st:#1c1a17;--sm:#5d6461;--ln:#dfe8e6}
+.sbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:800 14px Nunito}
+.sbar i{width:96px;height:24px;background:#0c0c10;border-radius:14px;display:block}
+.view{position:absolute;top:34px;left:0;right:0;bottom:0;overflow-y:auto;scrollbar-width:none}
+.view.tb{bottom:70px}
+.view::-webkit-scrollbar{display:none}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:70px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sc);border-top:1px solid var(--ln);padding-bottom:8px}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px Nunito;color:var(--sm)}
+.tabbar button.on{color:var(--p)}
+.pad{padding:12px 18px 26px}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 16px}
+.hd b{font:800 18px "Baloo 2";flex:1}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--sc);display:grid;place-items:center;color:var(--st)}
+h4{font:800 26px/1.08 "Baloo 2",sans-serif;margin:6px 0 4px;letter-spacing:-.01em}
+.sm{color:var(--sm);font-size:14px;margin:0}
+.lbl{font-weight:800;font-size:14px;margin:16px 0 8px;color:var(--sm)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:18px;border:0;background:var(--p);color:var(--pi);font:800 18px "Baloo 2";width:100%;box-shadow:0 4px 0 color-mix(in srgb,var(--p) 55%,#000);margin-top:16px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--p) 55%,#000)}
+.btn2{height:54px;border-radius:18px;border:2px solid var(--ln);background:var(--sc);font:800 17px "Baloo 2";width:100%;margin-top:16px;color:var(--st)}
+.row{display:flex;gap:10px}
+.card{background:var(--sc);border-radius:20px;padding:14px;margin-top:12px}
+.bar{height:10px;border-radius:9px;background:color-mix(in srgb,var(--st) 12%,transparent);flex:1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:21px;border:2px solid var(--ln);background:var(--sc);font:700 14px Nunito;color:var(--st)}
+.chip.on{border-color:var(--p);background:color-mix(in srgb,var(--p) 20%,var(--sc))}
+.inp{width:100%;height:50px;border:2px solid var(--ln);border-radius:14px;padding:0 14px;font:700 16px Nunito;background:var(--sc);color:var(--st)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:14px;background:var(--sc);font-weight:800;font-size:14px}
+.pro{display:inline-block;padding:2px 9px;border-radius:10px;background:var(--s);color:#fff;font:800 13px Nunito}
+.gur{font-family:"Baloo Paaji 2","Baloo 2",sans-serif}
+.top{display:flex;align-items:center;gap:10px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 20px "Baloo 2";flex:none}
+.top .t{flex:1}.top .t b{display:block;font-size:16px}
+.scene{display:block;width:100%;height:auto;border-radius:22px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.tog:last-child{border:0}
+.sw{width:50px;height:30px;border-radius:15px;border:0;background:color-mix(in srgb,var(--st) 22%,transparent);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--a)}.sw.on::after{left:23px}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px;border-radius:18px;border:2px solid var(--ln);background:var(--sc);margin-top:10px;color:var(--st)}
+.plan.on{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent)}
+.plan b{display:block;font-size:16px}.plan small{color:var(--sm);font-size:13px}
+.plan .pr{font:800 20px "Baloo 2";white-space:nowrap;text-align:right}
+.ben{list-style:none;padding:0;margin:12px 0 0}
+.ben li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.ben svg{flex:none;color:var(--a);margin-top:2px}
+.fine{text-align:center;font-size:13px;color:var(--sm);margin:12px 0 0}
+.gate{position:absolute;inset:0;background:rgba(10,8,20,.6);display:flex;align-items:flex-end;z-index:5}
+.gate .sheet{background:var(--sb);width:100%;border-radius:28px 28px 0 0;padding:22px 20px 30px}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;background:#1c2340;color:#fff;border-radius:16px;padding:12px 14px;font-weight:700;z-index:6;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.res{min-height:24px;font-weight:800;margin-top:10px}
+.ok{color:var(--a)}.no{color:#d8333a}
+/* akhar */
+.grp{background:var(--sc);border-radius:20px;padding:12px;margin-top:12px}
+.grp.lk{opacity:.75}
+.gh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
+.gh small{color:var(--sm);font-weight:700}
+.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nd{aspect-ratio:1;border-radius:50%;border:0;font:700 26px/1 "Baloo Paaji 2";display:grid;place-items:center;padding:0}
+.nd.dn{background:var(--a);color:#fff}
+.nd.cur{background:var(--p);color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--p);animation:pulse 1.6s infinite}
+.nd.nx{background:#fff3df;color:var(--s);border:2px dashed #f2c27a}
+.nd.lk{background:#efeae2;color:#a59f95}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #fff,0 0 0 11px color-mix(in srgb,var(--p) 40%,transparent)}}
+.lcard{display:flex;gap:14px;align-items:center}
+.big{width:124px;height:124px;border-radius:26px;background:var(--sc);display:grid;place-items:center;font:800 96px/1 "Baloo Paaji 2";color:var(--s);flex:none;box-shadow:0 4px 0 var(--ln)}
+.lcard b{font:800 28px/1 "Baloo 2";display:block}
+.snd{margin-top:10px;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--s);color:#fff;font-weight:800}
+.snd.play{animation:bob .4s 4 alternate}
+@keyframes bob{to{transform:scale(1.07)}}
+.word{display:flex;align-items:center;gap:12px;background:var(--sc);border-radius:20px;padding:10px 14px;margin-top:14px}
+.word b{font-size:30px;line-height:1}
+.trace{height:210px;background:var(--sc);border-radius:22px;border:2px dashed var(--ln);overflow:hidden}
+.trace canvas{width:100%;height:100%;display:block;touch-action:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{height:118px;border-radius:24px;border:3px solid var(--ln);background:var(--sc);font:700 60px/1 "Baloo Paaji 2";color:var(--s)}
+.opt.ok{border-color:var(--a);background:#e6f7ee}
+.opt.no{border-color:#d8333a;background:#fdecec;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mic{width:128px;height:128px;border-radius:50%;border:0;background:var(--p);color:#fff;display:grid;place-items:center;margin:22px auto 8px;box-shadow:0 6px 0 color-mix(in srgb,var(--p) 55%,#000)}
+.mic.lis{animation:ring 1s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--p) 60%,transparent)}100%{box-shadow:0 0 0 26px transparent}}
+.wavef{display:flex;gap:4px;align-items:center;justify-content:center;height:40px}
+.wavef i{width:6px;border-radius:3px;background:var(--s);display:block}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin-top:8px}
+.days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px;color:var(--sm);font-weight:700}
+.days i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--p)}
+.cele{text-align:center;padding-top:20px}
+/* sapna */
+.cv{border-radius:18px;padding:12px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;font:800 16px/1.15 "Baloo 2";color:#fff;position:relative;overflow:hidden}
+.cv small{font:700 13px Nunito;opacity:.85}
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.hs>*{scroll-snap-align:start}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story{font:600 19px/1.55 Nunito;margin:14px 0 0;min-height:150px}
+.story .w{border-radius:6px;transition:background .15s}
+.story .w.on{background:color-mix(in srgb,var(--p) 45%,transparent)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+.ctrl .ib{width:52px;height:52px}
+.ctrl .pl{width:72px;height:72px;border-radius:50%;border:0;background:var(--p);color:var(--pi);display:grid;place-items:center}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--ln);display:block}
+.dots i.on{width:22px;background:var(--p)}
+.gen{text-align:center;padding:60px 24px 0}
+.gen svg{animation:float 2.4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+.steps{text-align:left;margin:26px auto 0;max-width:260px}
+.steps div{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--sm);font-weight:700}
+.steps div.done{color:var(--st)}
+.steps div i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;flex:none}
+.steps div.done i{background:var(--a);border-color:var(--a)}
+.rec{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.rec .av{width:40px;height:40px;font-size:17px}
+.rec .t{flex:1}.rec b{display:block}
+.quote{font:600 17px/1.5 Nunito;background:var(--sc);border-radius:18px;padding:14px;margin-top:10px;border-left:4px solid var(--p)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--p)}
+/* katha */
+.realm{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--sc);border:0;border-radius:22px;padding:12px;margin-top:12px;color:var(--st)}
+.realm .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none}
+.realm b{font:800 18px/1.1 "Baloo 2";display:block}
+.realm .t{flex:1}
+.realm .bar{margin-top:6px}
+.chap{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.chap .n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px "Baloo 2";flex:none;background:var(--sc)}
+.chap.dn .n{background:var(--s);color:#fff}
+.chap.cur .n{background:var(--p);color:#fff}
+.chap .t{flex:1}.chap b{display:block}
+.copt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid var(--ln);background:var(--sc);font:700 16px/1.35 Nunito;margin-top:10px;color:var(--st);min-height:54px}
+.copt.ok{border-color:var(--s);background:#e3f3f1}
+.copt.no{border-color:var(--p);background:#fdece9}
+.fb{border-radius:18px;padding:14px;margin-top:12px;font-weight:600}
+.fb.ok{background:#e3f3f1;color:#0b4f4f}.fb.no{background:#fdece9;color:#9d2414}
+.cc{aspect-ratio:3/4;border-radius:18px;padding:8px;background:linear-gradient(160deg,#f2b134,#e2442f);display:flex;flex-direction:column}
+.cc .in{flex:1;border-radius:12px;background:#fff;display:grid;place-items:center}
+.cc b{font:800 14px/1.1 "Baloo 2";color:#fff;padding:6px 2px 0}
+.cc.lk{background:#d9dfdd}.cc.lk .in{background:#eef2f1}.cc.lk b{color:#5d6461}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.badge{display:flex;gap:12px;align-items:center;background:#fff6df;border-radius:18px;padding:12px;margin-top:12px;color:#5a3d00}
+.note{font-size:13px;color:var(--sm);background:var(--sc);border-radius:14px;padding:10px 12px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-app="akhar">
+<header class="band field">
+ <div class="wrap">
+  <h1>Kids app prototypes</h1>
+  <p class="lead">Your three shortlisted apps as clickable phones. Tap anything inside a phone, or jump to any screen from the list beside it.</p>
+  <div class="tabs" id="tabs">
+   <button class="tab on" data-app="akhar"><b>Akhar</b><span>Gurmukhi for diaspora kids</span></button>
+   <button class="tab" data-app="sapna"><b>Sapna</b><span>Bedtime stories starring your child</span></button>
+   <button class="tab" data-app="katha"><b>Katha Quest</b><span>Mythology and history story quests</span></button>
+  </div>
+ </div>
+</header>
+<section class="band field stage">
+ <div class="wrap grid">
+  <div class="phone"><div class="scr akhar" id="scr"><div class="sbar"><span>9:41</span><i></i><span>5G 84%</span></div><div class="view" id="view"></div><div id="tabbar"></div><div class="toast" id="toast"></div></div></div>
+  <div class="pn" id="panel"></div>
+ </div>
+</section>
+<p class="band foot field" style="margin:0">Sample names, stories and prices for review. Audio, microphone and payments are simulated in this prototype.</p>
+
+<script>
+{
+const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M8 4v16M16 4v16" stroke-width="4"/>',next:'<path d="M5 4l10 8-10 8zM19 4v16"/>',prev:'<path d="M19 4L9 12l10 8zM5 4v16"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M4 12l5 5L20 6"/>',speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/>',flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',plus:'<path d="M12 5v14M5 12h14"/>',wand:'<path d="M4 20L16 8M14 4v3M18 6h3M19 10v2M10 3h2"/>'};
+const I=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={app:'akhar',scr:{akhar:'home',sapna:'tonight',katha:'map'},ok:{},ak:{name:'Jasleen'},sp:{name:'Meher',page:0,playing:false},kt:{scene:'setu'}};
+let timers=[];
+const clearT=()=>{timers.forEach(clearTimeout);timers=[];clearInterval(st.sp.iv);st.sp.playing=false};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');timers.push(setTimeout(()=>t.classList.remove('show'),2600))};
+const back=to=>`<button class="ib" data-go="${to}" aria-label="Back">${I('back')}</button>`;
+const ben=a=>`<ul class="ben">${a.map(x=>`<li>${I('check',20)}<span>${x}</span></li>`).join('')}</ul>`;
+
+/* ---------- AKHAR ---------- */
+const rows=[['ੳ','ਅ','ੲ','ਸ','ਹ'],['ਕ','ਖ','ਗ','ਘ','ਙ'],['ਚ','ਛ','ਜ','ਝ','ਞ'],['ਟ','ਠ','ਡ','ਢ','ਣ']];
+const grpN=['Ura to Haha','Kakka to Ngangga','Chachha to Nyanya','Tainka to Nana'];
+const cow=`<svg viewBox="0 0 120 90" width="84" height="63" aria-hidden="true"><ellipse cx="60" cy="84" rx="44" ry="4" fill="#f0e2c8"/><rect x="18" y="30" width="70" height="36" rx="16" fill="#fff" stroke="#1c2340" stroke-width="3"/><circle cx="42" cy="44" r="7" fill="#1c2340"/><circle cx="66" cy="54" r="5" fill="#1c2340"/><rect x="26" y="60" width="8" height="20" rx="3" fill="#1c2340"/><rect x="70" y="60" width="8" height="20" rx="3" fill="#1c2340"/><ellipse cx="96" cy="36" rx="15" ry="13" fill="#fff" stroke="#1c2340" stroke-width="3"/><ellipse cx="101" cy="43" rx="8" ry="5" fill="#ffb3a7"/><circle cx="94" cy="32" r="2.5" fill="#1c2340"/><path d="M86 24l-5-8M104 24l5-8" stroke="#1c2340" stroke-width="3" stroke-linecap="round"/><path d="M18 40c-8 2-10 10-6 16" fill="none" stroke="#1c2340" stroke-width="3" stroke-linecap="round"/></svg>`;
+const apple=`<svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true"><path d="M40 22c-14-8-30 2-28 20 2 20 16 32 28 26 12 6 26-6 28-26 2-18-14-28-28-20z" fill="#e8413c"/><path d="M28 30c-6 4-8 10-7 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M40 22c0-8 3-12 8-14" fill="none" stroke="#6b3e1f" stroke-width="4" stroke-linecap="round"/><path d="M44 14c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#22a861"/></svg>`;
+const akhar={
+ name:'Akhar',pitch:'Gurmukhi letters, words and speaking practice for kids growing up abroad.',aud:'Kids 4 to 10, paid for by parents in Canada, the UK, the US and Australia',
+ tabs:[['Learn','home','home'],['Speak','speak','mic'],['Stickers','done','star'],['Parent','parent','user']],
+ earn:[['Free','—','First 10 letters (ੳ to ਙ), tracing and quizzes'],['Pro monthly','$7.99 · ₹299','All 35 letters, vowel signs (laga matra), AI speaking coach, read-along stories'],['Pro yearly','$49.99 · ₹1,999','Everything in Pro, 7-day trial, up to 3 child profiles']],
+ notes:['Flutter for both stores, RevenueCat for subscriptions','Firebase Auth and Firestore for profiles and progress','Speaking score from a speech-to-text API with Punjabi (pa-Guru-IN) support','Native speaker recordings for every letter and word, no robotic TTS'],
+ screens:{
+  welcome:{t:'Welcome',d:'First launch. Parent sets up the child profile in under 30 seconds.',h:()=>`<div class="pad"><svg class="scene" viewBox="0 0 320 190" aria-hidden="true"><rect width="320" height="190" fill="#ffe2ad"/><circle cx="160" cy="98" r="70" fill="#ff9f1c"/><circle cx="160" cy="98" r="54" fill="#ffb54a"/><path d="M0 160c60-30 110-20 160 0s110 20 160-10v40H0z" fill="#22a861"/><path d="M0 175c80-20 150-10 320-5v20H0z" fill="#178a4d"/><path d="M262 30l22 16-18 20-20-14z" fill="#e8413c"/><path d="M266 66c-4 20 6 30 0 44" fill="none" stroke="#1c2340" stroke-width="2"/><text x="160" y="128" text-anchor="middle" font-family="Baloo Paaji 2" font-weight="800" font-size="88" fill="#1d3a8a">ੳ</text></svg><h4>Sat Sri Akal! Let's learn Gurmukhi.</h4><p class="sm">Five minutes a day. Letters, words, then speaking.</p><p class="lbl">Child's name</p><input class="inp" id="ak-name" value="${esc(st.ak.name)}" autocomplete="off"><p class="lbl">Age</p><div class="chips" data-single><button class="chip" data-act="chip">4–5</button><button class="chip on" data-act="chip">6–7</button><button class="chip" data-act="chip">8–10</button></div><p class="lbl">At home we speak</p><div class="chips" data-single><button class="chip on" data-act="chip">Mostly English</button><button class="chip" data-act="chip">Some Punjabi</button><button class="chip" data-act="chip">Mostly Punjabi</button></div><button class="btn" data-go="home">Start learning</button></div>`},
+  home:{t:'Learning path',d:'Daily home. Letters grouped the traditional way, five to a row. Group 3 onward is Pro.',tab:'home',h:()=>`<div class="pad"><div class="top"><div class="av">${esc(st.ak.name[0]||'J')}</div><div class="t"><b>Sat Sri Akal, ${esc(st.ak.name)}</b><span class="sm">Today: 2 of 3 lessons</span></div><span class="pill" style="color:#e8413c">${I('flame',18)}6</span><span class="pill" style="color:#ff8a00">${I('star',18)}48</span></div><div class="row" style="align-items:center;margin-top:12px"><div class="bar"><i style="width:66%"></i></div></div>${rows.map((r,i)=>`<div class="grp ${i>1?'lk':''}"><div class="gh"><b>Group ${i+1}: ${grpN[i]}</b>${i>1?'<span class="pro">Pro</span>':`<small>${i?'2':'5'} of 5</small>`}</div><div class="nodes">${r.map((l,j)=>{const s=i===0||(i===1&&j<2)?'dn':i===1&&j===2?'cur':i===1?'nx':'lk';return `<button class="nd ${s}" data-go="${i>1?'paywall':'lesson'}" aria-label="Letter ${l}">${l}</button>`}).join('')}</div></div>`).join('')}<div class="card" style="display:flex;gap:12px;align-items:center"><span class="pro">Pro</span><span style="flex:1;font-weight:700">Unlock all 35 letters and vowel signs</span><button class="ib" data-go="paywall" aria-label="See Pro">${I('next',18)}</button></div></div>`},
+  lesson:{t:'Letter lesson',d:'Hear it, see a word, trace it. The faint letter guides the finger and the trace gets a star score.',h:()=>`<div class="hd">${back('home')}<div class="bar"><i style="width:40%"></i></div><span class="sm" style="font-weight:800">2/5</span></div><div class="pad" style="padding-top:4px"><div class="lcard"><div class="big">ਗ</div><div><b>Gagga</b><span class="sm">Sounds like the "g" in go</span><br><button class="snd" data-act="snd">${I('speaker',20)}Hear it</button></div></div><div class="word">${cow}<div><b class="gur">ਗਾਂ</b><br><span class="sm">gaan · cow</span></div></div><p class="lbl">Trace it with your finger</p><div class="trace"><canvas id="tc" aria-label="Tracing area"></canvas></div><div class="row"><button class="btn2" data-act="clr">Clear</button><button class="btn" data-act="chk">Check</button></div><div class="res" id="tres"></div></div>`,init:()=>initTrace()},
+  quiz:{t:'Listen and pick',d:'Quick recall check between lessons. A wrong pick explains which letter it was.',h:()=>`<div class="hd">${back('lesson')}<div class="bar"><i style="width:60%"></i></div><span class="sm" style="font-weight:800">3/5</span></div><div class="pad"><h4>Which one is Kakka?</h4><button class="snd" data-act="snd">${I('speaker',20)}Play again</button><div class="opts">${[['ਕ',1,'Kakka'],['ਖ',0,'Khakha'],['ਗ',0,'Gagga'],['ਘ',0,'Ghagga']].map(o=>`<button class="opt" data-act="qz" data-c="${o[1]}" data-n="${o[2]}">${o[0]}</button>`).join('')}</div><div class="res" id="qres"></div><div id="qnext"></div></div>`},
+  speak:{t:'Speaking coach',d:'Pro feature. Child says the word, AI scores pronunciation and gives one gentle tip.',tab:'speak',h:()=>`<div class="pad"><div class="row" style="justify-content:space-between;align-items:center"><h4>Say it out loud</h4><span class="pro">Pro</span></div><div class="word" style="justify-content:center;padding:16px">${apple}<div><b class="gur" style="font-size:40px">ਸੇਬ</b><br><span class="sm">seb · apple</span></div></div><button class="mic" data-act="mic" aria-label="Tap and speak">${I('mic',52)}</button><p class="sm" style="text-align:center;font-weight:700" id="mres">Tap and say "seb"</p><div id="mout"></div></div>`},
+  done:{t:'Lesson complete',d:'Reward moment: stars, streak, and a sticker for the collection book.',tab:'done',h:()=>`<div class="pad cele"><svg viewBox="0 0 200 150" width="220" aria-hidden="true">${[[30,30],[170,24],[20,110],[180,100],[100,10]].map(([x,y],k)=>`<path transform="translate(${x} ${y}) scale(.7)" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="${['#ff8a00','#22a861','#e8413c','#1d3a8a','#ffb54a'][k]}"/>`).join('')}<circle cx="100" cy="80" r="50" fill="#1d3a8a"/><path d="M100 48c-6 10-22 14-22 34a22 22 0 0 0 44 0c0-20-16-24-22-34z" fill="#22a861"/><circle cx="100" cy="66" r="9" fill="#1d3a8a"/><circle cx="103" cy="64" r="2.5" fill="#fff"/><path d="M108 66l9 2-9 3z" fill="#ff9f1c"/><path d="M84 96c-6 10-4 20 2 26M116 96c6 10 4 20-2 26M100 104v24" stroke="#ff9f1c" stroke-width="5" stroke-linecap="round" fill="none"/></svg><h4>Shabaash, ${esc(st.ak.name)}!</h4><p class="sm">You finished Group 2, lesson 3.</p><div class="row" style="margin-top:14px"><div class="card" style="flex:1"><b style="font:800 26px 'Baloo 2';color:#ff8a00">+15</b><br><span class="sm">stars</span></div><div class="card" style="flex:1"><b style="font:800 26px 'Baloo 2';color:#e8413c">7 days</b><br><span class="sm">streak</span></div></div><div class="card" style="text-align:left;display:flex;gap:12px;align-items:center"><span class="big" style="width:56px;height:56px;font-size:40px;border-radius:16px">ਮ</span><div><b>New sticker: Mor</b><br><span class="sm">ਮੋਰ · peacock · 9 of 40 stickers</span></div></div><button class="btn" data-go="home">Next lesson</button></div>`},
+  parent:{t:'Parent dashboard',d:'Behind a parent gate. Progress, tricky letters, reminder time, and the upgrade.',tab:'parent',gate:1,h:()=>`<div class="pad"><h4>${esc(st.ak.name)}'s week</h4><p class="sm">74 minutes · 12 of 35 letters mastered</p><div class="card"><b>Minutes per day</b><div class="days">${[['M',12],['T',8],['W',15],['T',0],['F',10],['S',18],['S',11]].map(d=>`<div><i style="height:${d[1]*4.5+4}px;${d[1]?'':'background:#f0e2c8'}"></i>${d[0]}</div>`).join('')}</div></div><div class="card"><b>Tricky letters</b><p class="sm">Mixed up most this week</p><div class="row" style="margin-top:8px">${['ਘ','ਙ','ਖ'].map(l=>`<span class="big" style="width:60px;height:60px;font-size:40px;border-radius:16px">${l}</span>`).join('')}</div></div><div class="card"><div class="tog"><span>Show English sounds under letters</span><button class="sw on" data-act="sw" aria-label="Toggle"></button></div><div class="tog"><span>Daily reminder at 7:00 pm</span><button class="sw on" data-act="sw" aria-label="Toggle"></button></div><div class="tog"><span>Weekly report on WhatsApp</span><button class="sw" data-act="sw" aria-label="Toggle"></button></div></div><button class="btn" data-go="paywall">See Akhar Pro</button></div>`},
+  paywall:{t:'Pro paywall',d:'Yearly plan preselected with a 7-day trial. Purchase goes through the parent gate first.',h:()=>`<div class="hd">${back('home')}<b>Akhar Pro</b></div><div class="pad" style="padding-top:0"><h4>Help ${esc(st.ak.name)} read and speak Punjabi</h4>${ben(['All 35 letters plus vowel signs (laga matra)','AI speaking coach with gentle tips','Read-along stories with native voices','Up to 3 child profiles'])}<div data-single>${plan('Yearly','7-day free trial, then $49.99 a year','$4.17/mo',1,'Save 48%')}${plan('Monthly','Cancel anytime','$7.99/mo',0)}</div><button class="btn" data-act="buy">Start free trial</button><p class="fine">Restore purchase · Terms · Privacy</p></div>`}
+ },
+ order:['welcome','home','lesson','quiz','speak','done','parent','paywall']
+};
+function plan(n,s,p,on,tag){return `<button class="plan ${on?'on':''}" data-act="plan"><span><b>${n} ${tag?`<span class="pro" style="background:var(--a)">${tag}</span>`:''}</b><small>${s}</small></span><span class="pr">${p}</span></button>`}
+function initTrace(){
+ const c=document.getElementById('tc');if(!c)return;
+ let down=false,pts=0;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);
+ const ghost=()=>{x.clearRect(0,0,r.width,r.height);x.fillStyle='rgba(29,58,138,.14)';x.font='800 180px "Baloo Paaji 2", sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ਗ',r.width/2,r.height/2+18)};
+ ghost();if(document.fonts)document.fonts.ready.then(()=>{if(!pts)ghost()});
+ c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(e.offsetX,e.offsetY)};
+ c.onpointermove=e=>{if(!down)return;pts++;x.lineTo(e.offsetX,e.offsetY);x.strokeStyle='#ff8a00';x.lineWidth=13;x.lineCap='round';x.lineJoin='round';x.stroke()};
+ c.onpointerup=()=>{down=false};
+ st.trace={clear:()=>{pts=0;ghost()},n:()=>pts};
+}
+
+/* ---------- SAPNA ---------- */
+const pages=n=>[`${n} couldn't sleep. Outside her window, a little comet was yawning across the sky. "I'm too sleepy to finish my trip," it whispered.`,`So ${n}, Dadi and Biscuit the cat climbed into a cardboard rocket. Whoosh! They flew past the moon, who waved a silver hand.`,`They shared their last mango slice with the comet. "Thank you," it glowed, warm and bright. "Sharing makes me feel brand new."`,`The comet carried them home on its shining tail. ${n} snuggled under her blanket. "Goodnight, comet." Goodnight, ${n}.`];
+const sky=(h=200)=>{let s=7,o='';for(let k=0;k<34;k++){s=s*16807%2147483647;const x=s%320;s=s*16807%2147483647;const y=s%(h-50);o+=`<circle cx="${x}" cy="${y}" r="${k%5?1.2:2}" fill="#fff" opacity="${k%3?.6:1}"/>`}return o};
+const spaceScene=`<svg class="scene" viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0b2e"/><stop offset="1" stop-color="#3b2f8f"/></linearGradient><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stop-color="#ffd166" stop-opacity="0"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><rect width="320" height="200" fill="url(#ng)"/>${sky()}<circle cx="262" cy="46" r="26" fill="#ffe7a3"/><circle cx="274" cy="38" r="24" fill="#16123f"/><path d="M40 70Q120 40 196 66" stroke="url(#tl)" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="200" cy="66" r="12" fill="#ffd166"/><circle cx="196" cy="64" r="1.8" fill="#2a1d00"/><circle cx="204" cy="64" r="1.8" fill="#2a1d00"/><path d="M196 70q4 3 8 0" stroke="#2a1d00" stroke-width="1.5" fill="none"/><path d="M0 178q80-26 160-8t160-6v36H0z" fill="#241d6b"/><g transform="translate(118 96) rotate(-24)"><path d="M0 0c14-30 26-40 26-40s12 10 26 40z" fill="#ff8fab"/><rect x="0" y="0" width="52" height="56" rx="8" fill="#f4f1ff"/><circle cx="26" cy="22" r="11" fill="#7c6cf0" stroke="#3b2f8f" stroke-width="3"/><path d="M0 40l-14 20h14zM52 40l14 20H52z" fill="#ff8fab"/><path d="M14 58q12 26 24 0z" fill="#ffd166"/></g></svg>`;
+const covers=[['Meher and the Sleepy Comet','Space · 6 min','#3b2f8f,#7c6cf0'],['The Tiger Who Lost His Roar','Jungle · 8 min','#1f6f43,#e98a15'],['Mango Boat to Dadi\'s Village','Village · 5 min','#c2410c,#f2b134'],['The Whale Who Hummed Lullabies','Sea · 7 min','#0e4f7a,#38b2c9'],['Biscuit Learns to Share','Home · 5 min','#8a3b6b,#ff8fab'],['Brave Night Light','Home · 4 min','#33307a,#ffd166']];
+const cv=(c,i)=>`<button class="cv" style="background:linear-gradient(150deg,${c[2]});border:0;text-align:left" data-go="player"><svg viewBox="0 0 60 60" width="40" height="40" style="position:absolute;top:10px;right:10px" aria-hidden="true"><circle cx="30" cy="30" r="18" fill="#fff" opacity=".9"/><circle cx="38" cy="24" r="16" fill="${c[2].split(',')[0]}"/></svg>${esc(c[0].replace('Meher',st.sp.name))}<small>${c[1]}</small></button>`;
+const sapna={
+ name:'Sapna',pitch:'AI bedtime stories where your child is the hero, read aloud in a parent\'s own voice.',aud:'Kids 3 to 8, paid for by parents in India and abroad',
+ tabs:[['Tonight','tonight','moon'],['Create','create','wand'],['Library','library','book'],['Voices','voice','mic'],['Parent','parent','shield']],
+ earn:[['Free','—','3 stories a month, narrator voice'],['Story pack','$2.99 · ₹199 once','20 stories that never expire'],['Unlimited','$6.99 · ₹349 a month','Unlimited stories, up to 4 family voices, nightly series, picture-book PDF']],
+ notes:['LLM writes the story from a kid-safe prompt, then a second safety pass checks it','Image model draws 4 pages per story in one consistent style','Voice cloning TTS with explicit consent from the voice owner','Parents can review every story before the child hears it'],
+ screens:{
+  tonight:{t:'Tonight',d:'Bedtime home. One big action, recent stories, and the free-story counter.',tab:'tonight',h:()=>`<div class="pad">${spaceScene}<div class="row" style="justify-content:space-between;align-items:center;margin-top:12px"><div><h4>Good night, ${esc(st.sp.name)}</h4><p class="sm">Bedtime in 25 minutes</p></div><span class="pill">${I('moon',18)}8:05</span></div><button class="btn" data-go="create">${I('wand',22)}Make tonight's story</button><p class="lbl">Continue the series</p><div class="hs">${covers.slice(0,4).map(cv).join('')}</div><div class="card row" style="align-items:center"><span style="flex:1"><b>2 free stories left</b><br><span class="sm">Resets on 1 December</span></span><button class="pill" style="border:0;background:var(--p);color:var(--pi);min-height:40px" data-go="paywall">Get more</button></div></div>`},
+  create:{t:'Story builder',d:'Parent picks hero, world, tonight\'s lesson, language, length and voice. Takes 20 seconds.',tab:'create',h:()=>`<div class="pad"><h4>Make a story</h4><p class="lbl">Hero's name</p><input class="inp" id="sp-name" value="${esc(st.sp.name)}" autocomplete="off"><p class="lbl">Who's in it</p><div class="chips"><button class="chip on" data-act="chip">Dadi</button><button class="chip on" data-act="chip">Biscuit the cat</button><button class="chip" data-act="chip">Little brother</button><button class="chip" data-act="chip">${I('plus',16)}</button></div><p class="lbl">World</p><div class="chips" data-single><button class="chip on" data-act="chip">Space</button><button class="chip" data-act="chip">Jungle</button><button class="chip" data-act="chip">Under the sea</button><button class="chip" data-act="chip">Dadi's village</button></div><p class="lbl">Tonight's lesson</p><div class="chips" data-single><button class="chip on" data-act="chip">Sharing</button><button class="chip" data-act="chip">Being brave</button><button class="chip" data-act="chip">Trying new food</button><button class="chip" data-act="chip">Sleeping on time</button></div><p class="lbl">Language</p><div class="chips" data-single><button class="chip on" data-act="chip">English</button><button class="chip" data-act="chip">हिन्दी</button><button class="chip gur" data-act="chip">ਪੰਜਾਬੀ</button></div><p class="lbl">Read by</p><div class="chips" data-single><button class="chip on" data-act="chip">Papa's voice</button><button class="chip" data-act="chip">Narrator Asha</button><button class="chip" data-act="chip">Mamma ${I('lock',14)}</button></div><p class="lbl">Length</p><div class="chips" data-single><button class="chip on" data-act="chip">5 min</button><button class="chip" data-act="chip">10 min</button></div><button class="btn" data-go="generating">Make story · 1 credit</button></div>`},
+  generating:{t:'Making the story',d:'About 15 seconds. Shows real steps so the wait feels short.',h:()=>`<div class="gen"><svg viewBox="0 0 120 120" width="150" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#ffd166"/><circle cx="78" cy="48" r="40" fill="#16133d"/><circle cx="30" cy="20" r="2" fill="#fff"/><circle cx="104" cy="96" r="2.5" fill="#fff"/><circle cx="14" cy="88" r="1.6" fill="#fff"/></svg><h4>Writing ${esc(st.sp.name)}'s story</h4><div class="steps">${['Writing the story','Checking it is gentle and kind','Painting 4 pictures','Warming up Papa\'s voice'].map((s,k)=>`<div id="gs${k}"><i></i>${s}</div>`).join('')}</div></div>`,init:()=>{[0,1,2,3].forEach(k=>timers.push(setTimeout(()=>{const e=document.getElementById('gs'+k);if(e){e.classList.add('done');e.querySelector('i').innerHTML=I('check',14)}},600+k*700)));timers.push(setTimeout(()=>{st.sp.page=0;go('player')},3600))}},
+  player:{t:'Story player',d:'Read-along player. Words light up with the voice. Screen dims at the end so the child can sleep.',h:()=>{const p=pages(esc(st.sp.name)),i=st.sp.page;return `<div class="hd">${back('tonight')}<b>${esc(st.sp.name)} and the Sleepy Comet</b></div><div class="pad" style="padding-top:2px">${spaceScene}<p class="story" id="story">${p[i].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</p><div class="dots">${p.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="ctrl"><button class="ib" data-act="pg" data-d="-1" aria-label="Previous page">${I('prev')}</button><button class="pl" data-act="play" aria-label="Play">${I(st.sp.playing?'pause':'play',30)}</button><button class="ib" data-act="pg" data-d="1" aria-label="Next page">${I('next')}</button></div><div class="row" style="justify-content:center;margin-top:12px;gap:8px"><span class="pill">${I('mic',16)}Papa's voice</span><span class="pill">${I('moon',16)}Dim at end</span></div>${i===3?`<button class="btn" data-act="save">Save to library</button>`:''}</div>`}},
+  library:{t:'Library',d:'Every story saved, with filters. Favourites can be replayed offline.',tab:'library',h:()=>`<div class="pad"><h4>Story library</h4><p class="sm">14 stories · 3 series</p><div class="chips" data-single style="margin-top:12px"><button class="chip on" data-act="chip">All</button><button class="chip" data-act="chip">Favourites</button><button class="chip" data-act="chip">Hindi</button><button class="chip" data-act="chip">Series</button></div><div class="g2" style="margin-top:12px">${covers.map(cv).join('')}</div></div>`},
+  voice:{t:'Family voices',d:'Record 30 seconds to clone a voice. Consent is recorded and the voice is used only for this family.',tab:'voice',h:()=>`<div class="pad"><h4>Family voices</h4><p class="sm">Your child hears stories in a voice they know.</p><div class="card"><div class="rec"><div class="av">P</div><div class="t"><b>Papa</b><span class="sm">Ready · recorded 12 Nov</span></div><span class="pill" style="color:var(--a)">${I('check',16)}</span></div><div class="rec"><div class="av" style="background:var(--a)">M</div><div class="t"><b>Mamma</b><span class="sm">Not recorded yet</span></div><button class="pill" style="border:0;min-height:40px" data-act="recstart">Record</button></div><div class="rec" style="border:0"><div class="av" style="background:#6b5bd6">D</div><div class="t"><b>Dadi</b><span class="sm">Unlimited plan</span></div><span class="pill">${I('lock',16)}</span></div></div><div id="recbox"></div></div>`},
+  parent:{t:'Parent controls',d:'Behind a parent gate. Safety filters, review before play, audio-only mode, usage.',tab:'parent',gate:1,h:()=>`<div class="pad"><h4>Parent controls</h4><div class="card"><div class="tog"><span>Review each story before it plays</span><button class="sw on" data-act="sw" aria-label="Toggle"></button></div><div class="tog"><span>Audio only, screen off</span><button class="sw" data-act="sw" aria-label="Toggle"></button></div><div class="tog"><span>Lock app after the story ends</span><button class="sw on" data-act="sw" aria-label="Toggle"></button></div></div><p class="lbl">Never include</p><div class="chips"><button class="chip on" data-act="chip">Monsters</button><button class="chip on" data-act="chip">Getting lost</button><button class="chip" data-act="chip">Thunder</button><button class="chip" data-act="chip">Doctors</button></div><div class="card"><b>This month</b><div class="row" style="align-items:center;margin-top:8px"><div class="bar"><i style="width:33%;background:var(--p)"></i></div><span class="sm" style="font-weight:800">1 of 3 free</span></div></div><button class="btn" data-go="paywall">See plans</button></div>`},
+  paywall:{t:'Plans',d:'One-time story pack for price-sensitive parents, plus the Unlimited subscription.',h:()=>`<div class="hd">${back('tonight')}<b>Sapna plans</b></div><div class="pad" style="padding-top:0"><h4>A new story every night</h4>${ben(['Unlimited stories starring '+esc(st.sp.name),'Up to 4 family voices','Series that continue night after night','Download any story as a picture-book PDF'])}<div data-single>${plan('Unlimited','$6.99 a month · ₹349 in India','$6.99',1,'Best')}${plan('Story pack','20 stories, never expire','$2.99',0)}</div><button class="btn" data-act="buy">Continue</button><p class="fine">Restore purchase · Terms · Privacy</p></div>`}
+ },
+ order:['tonight','create','generating','player','library','voice','parent','paywall']
+};
+
+/* ---------- KATHA ---------- */
+const bow=`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M16 6c14 6 14 30 0 36" fill="none" stroke="#e2442f" stroke-width="4" stroke-linecap="round"/><path d="M16 6v36" stroke="#1c1a17" stroke-width="1.5"/><path d="M8 24h32M34 19l6 5-6 5" fill="none" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const wheel=`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#b07a00" stroke-width="4"/>${[0,1,2,3,4,5,6,7].map(k=>`<path d="M24 24L${(24+17*Math.cos(k*Math.PI/4)).toFixed(1)} ${(24+17*Math.sin(k*Math.PI/4)).toFixed(1)}" stroke="#b07a00" stroke-width="2.5"/>`).join('')}<circle cx="24" cy="24" r="5" fill="#1c1a17"/></svg>`;
+const fields=`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="26" r="11" fill="#f2b134"/><rect x="2" y="26" width="44" height="20" fill="#1d8a6b"/><path d="M2 32h44M2 38h44" stroke="#f2b134" stroke-width="2"/></svg>`;
+const scenes={
+ setu:{realm:'Ramayana',title:'Building the bridge',val:'Seva',valD:'Helping, even when your help is small',card:'Gilhari, the helpful squirrel',svg:`<svg class="scene" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="ks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs><rect width="320" height="190" fill="url(#ks)"/><circle cx="70" cy="58" r="26" fill="#f2b134"/><path d="M236 104q30-34 70-6v14h-70z" fill="#0b4f4f"/><path d="M262 82h8v-12l4-8 4 8v12h8v20h-24z" fill="#f2b134"/><path d="M0 110h320v80H0z" fill="#1a8f8f"/><path d="M0 126q40-8 80 0t80 0 80 0 80 0v64H0z" fill="#0f6b6b"/>${[0,1,2,3,4,5].map(k=>`<ellipse cx="${30+k*36}" cy="${116-k*1.5}" rx="20" ry="10" fill="#9aa5a3" stroke="#5d6461" stroke-width="2"/>${k%2?'':`<text x="${30+k*36}" y="${121-k*1.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#3b3f3e">राम</text>`}`).join('')}<g transform="translate(36 150)"><ellipse cx="18" cy="16" rx="34" ry="8" fill="#0b4f4f"/><ellipse cx="18" cy="2" rx="16" ry="11" fill="#9b5b2c"/><path d="M4 0q-26-6-18-30 10 10 16 22z" fill="#9b5b2c"/><path d="M10-6q8-4 16 0M8 0q10-4 20 0" stroke="#f6e2c4" stroke-width="2.5" fill="none"/><circle cx="32" cy="-4" r="8" fill="#9b5b2c"/><circle cx="35" cy="-6" r="1.8" fill="#1c1a17"/><path d="M28-11l2-6 4 5z" fill="#9b5b2c"/></g></svg>`,text:'The vanaras are carrying huge rocks to build a bridge across the sea to Lanka. A tiny squirrel watches from the shore. How can she help?',opts:[['Carry a big rock like the vanaras',0,'Too heavy for a squirrel! Think of something only a small animal could do.'],['Roll in the sand, then shake it between the stones',1,'That is exactly what she did! Ram stroked her back gently, and the story says that is why squirrels have stripes.'],['Go home, she is too small to matter',0,'Even small help matters in this story. Try again.']]},
+ aim:{realm:'Mahabharata',title:'Arjuna\'s aim',val:'Focus',valD:'Seeing only what matters right now',card:'Gandiva, Arjuna\'s bow',svg:`<svg class="scene" viewBox="0 0 320 190" aria-hidden="true"><rect width="320" height="190" fill="#e8f4ef"/><rect y="150" width="320" height="40" fill="#8fbf6a"/><rect x="200" y="40" width="16" height="114" fill="#7a4a24"/><circle cx="208" cy="48" r="46" fill="#1d8a6b"/><circle cx="176" cy="66" r="30" fill="#2aa37f"/><circle cx="240" cy="70" r="28" fill="#2aa37f"/><path d="M216 70h40" stroke="#7a4a24" stroke-width="6" stroke-linecap="round"/><ellipse cx="246" cy="60" rx="14" ry="9" fill="#c98b4f"/><circle cx="257" cy="55" r="6" fill="#c98b4f"/><circle cx="259" cy="54" r="2" fill="#1c1a17"/><circle cx="259" cy="54" r="9" fill="none" stroke="#e2442f" stroke-width="2.5"/><path d="M262 56l6 1-6 2z" fill="#f2b134"/><g transform="translate(40 116)"><path d="M0-50c26 16 26 70 0 86" fill="none" stroke="#e2442f" stroke-width="5" stroke-linecap="round"/><path d="M0-50v86" stroke="#1c1a17" stroke-width="1.5"/><path d="M-6-7h70" stroke="#1c1a17" stroke-width="3"/><path d="M60-12l8 5-8 5z" fill="#1c1a17"/></g><path d="M110 109L250 56" stroke="#e2442f" stroke-width="1.5" stroke-dasharray="4 6"/></svg>`,text:'Guru Drona hangs a wooden bird in a tree and asks each student to aim at its eye. Before they shoot, he asks: "What do you see?"',opts:[['The tree, the leaves, the sky and the bird',0,'That is what the other students said. Drona told them to put their bows down.'],['Only the bird\'s eye',1,'That was Arjuna\'s answer, so Drona let him shoot. He hit the eye.'],['My teacher watching me',0,'Arjuna was not thinking about who was watching. Try again.']]},
+ lalo:{realm:'Sakhis of Guru Nanak Dev Ji',title:'Bhai Lalo\'s roti',val:'Honest work',valD:'Kirat karni: earning by honest work',card:'Bhai Lalo\'s roti',svg:`<svg class="scene" viewBox="0 0 320 190" aria-hidden="true"><rect width="320" height="190" fill="#fff4dc"/><rect x="0" y="0" width="160" height="190" fill="#f6e3ff"/>${[20,60,100,140].map(x=>`<rect x="${x-6}" y="20" width="12" height="110" fill="#c9a0e0"/>`).join('')}<path d="M0 20h160" stroke="#a875c9" stroke-width="8"/><ellipse cx="80" cy="150" rx="64" ry="18" fill="#f2b134" stroke="#b07a00" stroke-width="3"/>${[[50,144,'#e2442f'],[76,138,'#1d8a6b'],[104,144,'#e98a15'],[64,156,'#8a3b6b'],[94,157,'#c2410c']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="6" fill="${c}"/>`).join('')}<path d="M190 104l50-34 50 34v40h-100z" fill="#c98b4f"/><path d="M182 106l58-42 58 42" fill="none" stroke="#7a4a24" stroke-width="8" stroke-linecap="round"/><rect x="228" y="114" width="24" height="30" fill="#7a4a24"/><ellipse cx="240" cy="160" rx="44" ry="13" fill="#b5653a"/><ellipse cx="232" cy="154" rx="22" ry="7" fill="#e9c27d"/><ellipse cx="248" cy="150" rx="22" ry="7" fill="#f0cf8f" stroke="#c99a4a" stroke-width="1.5"/></svg>`,text:'In Saidpur, rich Malik Bhago held a grand feast and invited Guru Nanak Dev Ji. Bhai Lalo, a carpenter, offered simple rotis made from his own honest work. Which food did Guru Ji choose?',opts:[['Malik Bhago\'s grand feast',0,'Guru Ji did not go to the feast. Think about how each meal was earned.'],['Bhai Lalo\'s simple roti',1,'Yes. Guru Ji ate with Bhai Lalo. In the sakhi, his roti dripped milk, a sign of food earned honestly.']],note:'Sikh sakhis never show an image of the Gurus. This scene shows places and objects only.'}
+};
+const katha={
+ name:'Katha Quest',pitch:'Interactive Ramayana, Mahabharata and Sikh history quests. Kids make choices, and the story stays true to tradition.',aud:'Kids 5 to 11, families in India and abroad',
+ tabs:[['Quests','map','map'],['Cards','cards','cards'],['Parent','parent','shield']],
+ earn:[['Free','—','First chapter of every epic'],['Epic pack','$3.99 · ₹249 each','One epic, every chapter and its cards'],['All access','$5.99 · ₹299 a month','Every epic, a new quest each month, Hindi and Punjabi narration, 3 profiles']],
+ notes:['Stories stored as branching JSON in Firestore, so new quests ship without an app update','Rive animations for scenes, pre-recorded narration per language','Each choice keeps the original story: wrong picks explain, then let the child retry','A subject expert reviews every story before release'],
+ screens:{
+  map:{t:'Quest map',d:'Home. Each tradition is a realm with its own progress. Locked realms lead to the paywall.',tab:'map',h:()=>`<div class="pad"><div class="top"><div class="av" style="background:var(--p)">A</div><div class="t"><b>Aarav · Seeker level 4</b><div class="bar" style="margin-top:6px"><i style="width:70%;background:var(--a)"></i></div></div><span class="pill" style="color:#b07a00">${I('star',18)}320</span></div><h4 style="margin-top:16px">Choose your quest</h4>${realm('Ramayana','4 of 6 chapters','66%','#fde7e3',bow,'quest')}${realm('Mahabharata','1 of 8 chapters','12%','#fdf1d6',wheel,'scene:aim')}${realm('Sakhis of Guru Nanak Dev Ji','2 of 7 sakhis','28%','#dcf1ea',fields,'scene:lalo')}<p class="lbl">Coming with All access</p>${['Panchatantra','Jataka tales'].map(n=>`<button class="realm" data-go="paywall" style="opacity:.75"><span class="ic" style="background:#e6ebea">${I('lock',26)}</span><span class="t"><b>${n}</b><span class="sm">Unlocks with All access</span></span></button>`).join('')}</div>`},
+  quest:{t:'Quest chapters',d:'Chapters of one epic. The child sees what is done, what is next, and what is locked.',h:()=>`<div class="hd">${back('map')}<b>Ramayana</b></div><div class="pad" style="padding-top:0"><div class="card" style="display:flex;gap:12px;align-items:center;margin-top:0;background:#fde7e3">${bow}<span><b style="font:800 20px 'Baloo 2'">The journey to Lanka</b><br><span class="sm">4 of 6 chapters · 7 cards found</span></span></div>${[['Leaving Ayodhya','dn'],['The golden deer','dn'],['Jatayu the brave','dn'],['Building the bridge','cur'],['The great battle','lk'],['Coming home: Diwali','lk']].map((c,k)=>`<div class="chap ${c[1]}"><span class="n">${c[1]==='lk'?I('lock',18):k+1}</span><span class="t"><b>${c[0]}</b><span class="sm">${c[1]==='dn'?'Done':c[1]==='cur'?'Up next · 6 min':'Epic pack'}</span></span>${c[1]==='cur'?`<button class="pill" style="border:0;background:var(--p);color:#fff;min-height:40px" data-go="scene:setu">Start</button>`:c[1]==='lk'?`<button class="pill" style="border:0;min-height:40px" data-go="paywall">Unlock</button>`:`<span style="color:var(--s)">${I('check')}</span>`}</div>`).join('')}</div>`},
+  scene:{t:'Story choice',d:'The core loop: narrated scene, then a choice. Right answers follow the original story.',h:()=>{const s=scenes[st.kt.scene];return `<div class="hd">${back(st.kt.scene==='setu'?'quest':'map')}<b>${s.title}</b><span class="sm" style="font-weight:800">3/4</span></div><div class="pad" style="padding-top:2px">${s.svg}<div class="row" style="align-items:center;margin-top:12px"><button class="snd" style="margin:0;background:var(--s)" data-act="snd">${I('speaker',20)}Listen</button><span class="sm" style="font-weight:700">${s.realm}</span></div><p style="font:600 17px/1.5 Nunito;margin:12px 0 4px">${s.text}</p>${s.opts.map((o,k)=>`<button class="copt" data-act="ch" data-k="${k}">${o[0]}</button>`).join('')}<div id="fb"></div>${s.note?`<p class="note">${s.note}</p>`:''}</div>`}},
+  reward:{t:'Chapter reward',d:'Collectible card, a value badge, and a question to talk about with family.',h:()=>{const s=scenes[st.kt.scene];return `<div class="pad cele"><div style="width:150px;margin:0 auto"><div class="cc"><div class="in">${st.kt.scene==='setu'?`<svg viewBox="0 0 80 80" width="80"><ellipse cx="38" cy="50" rx="18" ry="12" fill="#9b5b2c"/><path d="M24 48q-28-8-18-36 12 12 18 30z" fill="#9b5b2c"/><path d="M30 42q8-4 16 0M28 48q10-4 20 0" stroke="#f6e2c4" stroke-width="3" fill="none"/><circle cx="54" cy="44" r="9" fill="#9b5b2c"/><circle cx="57" cy="42" r="2" fill="#1c1a17"/></svg>`:st.kt.scene==='aim'?bow:fields}</div><b>${s.card}</b></div></div><h4 style="margin-top:14px">New card found!</h4><p class="sm">+40 stars · 8 of 48 cards</p><div class="badge">${I('star',30)}<span style="text-align:left"><b>Value badge: ${s.val}</b><br>${s.valD}</span></div><div class="card" style="text-align:left"><b>Talk about it tonight</b><p class="sm" style="margin-top:4px">${st.kt.scene==='aim'?'When is it hard for you to focus? What helps?':st.kt.scene==='lalo'?'What is something you earned by working hard?':'When did you help someone, even in a small way?'}</p></div><button class="btn" data-go="cards">See my cards</button></div>`}},
+  cards:{t:'Card collection',d:'Collect cards from every chapter. Silhouettes hint at what is still to find.',tab:'cards',h:()=>`<div class="pad"><h4>My cards</h4><p class="sm">8 of 48 found</p><div class="chips" data-single style="margin-top:12px"><button class="chip on" data-act="chip">All</button><button class="chip" data-act="chip">Ramayana</button><button class="chip" data-act="chip">Mahabharata</button><button class="chip" data-act="chip">Sakhis</button></div><div class="g3">${[['Gilhari',1],['Golden deer',1],['Jatayu',1],['Gandiva bow',1],['Bhai Lalo\'s roti',1],['Ram Setu',1],['Vanara army',0],['Pushpak',0],['Chakra',0]].map(c=>`<div class="cc ${c[1]?'':'lk'}"><div class="in">${c[1]?I('star',28):I('lock',24)}</div><b>${c[1]?c[0]:'???'}</b></div>`).join('')}</div></div>`},
+  parent:{t:'Parent settings',d:'Behind a parent gate. Choose traditions, age mode, narration language.',tab:'parent',gate:1,h:()=>`<div class="pad"><h4>Parent settings</h4><p class="lbl">Show these traditions</p><div class="card" style="margin-top:0">${[['Ramayana',1],['Mahabharata',1],['Sakhis of the Sikh Gurus',1],['Jataka tales',0],['Panchatantra',0]].map(t=>`<div class="tog"><span>${t[0]}</span><button class="sw ${t[1]?'on':''}" data-act="sw" aria-label="Toggle ${t[0]}"></button></div>`).join('')}</div><p class="lbl">Age mode</p><div class="chips" data-single><button class="chip on" data-act="chip">Gentle (5–7)</button><button class="chip" data-act="chip">Full story (8–11)</button></div><p class="sm" style="margin-top:6px">Gentle mode tells battles without showing them.</p><p class="lbl">Narration</p><div class="chips" data-single><button class="chip on" data-act="chip">English</button><button class="chip" data-act="chip">हिन्दी</button><button class="chip gur" data-act="chip">ਪੰਜਾਬੀ</button></div><button class="btn" data-go="paywall">See All access</button></div>`},
+  paywall:{t:'Unlock',d:'Per-epic purchase for one-off buyers, All access subscription for regular users.',h:()=>`<div class="hd">${back('map')}<b>Unlock quests</b></div><div class="pad" style="padding-top:0"><h4>Every epic, every chapter</h4>${ben(['Ramayana, Mahabharata, Sikh sakhis and more','A new quest every month','Narration in English, Hindi and Punjabi','Up to 3 child profiles'])}<div data-single>${plan('All access','$5.99 a month · ₹299 in India','$5.99',1,'Best')}${plan('Ramayana pack','All 6 chapters, yours forever','$3.99',0)}</div><button class="btn" data-act="buy">Continue</button><p class="fine">Restore purchase · Terms · Privacy</p></div>`}
+ },
+ order:['map','quest','scene:setu','scene:aim','scene:lalo','reward','cards','parent','paywall']
+};
+function realm(n,s,p,bg,svg,go){return `<button class="realm" data-go="${go}"><span class="ic" style="background:${bg}">${svg}</span><span class="t"><b>${n}</b><span class="sm">${s}</span><div class="bar"><i style="width:${p};background:var(--s)"></i></div></span></button>`}
+
+const apps={akhar,sapna,katha};
+const view=document.getElementById('view'),tabbar=document.getElementById('tabbar'),scr=document.getElementById('scr'),panel=document.getElementById('panel');
+const label=(a,id)=>{if(id.startsWith('scene:')){const s=scenes[id.slice(6)];return {t:s.title,d:a.screens.scene.d+' ('+s.realm+')'}}return a.screens[id]};
+
+function go(id,force){
+ const a=apps[st.app];let key=id;
+ if(id.startsWith('scene:')){st.kt.scene=id.slice(6);key='scene'}
+ const s=a.screens[key];if(!s)return;
+ if(s.gate&&!st.ok[st.app]&&!force){gate(()=>{st.ok[st.app]=1;go(id,1)});return}
+ clearT();st.scr[st.app]=id;
+ view.className='view'+(s.tab?' tb':'');view.innerHTML=s.h();view.scrollTop=0;
+ tabbar.innerHTML=s.tab?`<nav class="tabbar">${a.tabs.map(t=>`<button class="${t[1]===s.tab?'on':''}" data-go="${t[1]}">${I(t[2])}${t[0]}</button>`).join('')}</nav>`:'';
+ if(s.init)s.init();
+ renderPanel();
+}
+function renderPanel(){
+ const a=apps[st.app],cur=st.scr[st.app],s=label(a,cur);
+ panel.innerHTML=`<h2>${a.name}</h2><p class="pitch">${a.pitch}</p><p class="aud">${a.aud}</p><h3>Screens</h3><div class="flow">${a.order.map(id=>`<button data-jump="${id}" class="${id===cur?'on':''}">${label(a,id).t}</button>`).join('')}</div><div class="now"><b>${s.t}</b><p>${s.d}</p></div><h3>How it earns</h3><table class="stack"><thead><tr><th>Tier</th><th>Price</th><th>What you get</th></tr></thead><tbody>${a.earn.map(r=>`<tr><td data-l="Tier"><b>${r[0]}</b></td><td class="pr" data-l="Price">${r[1]}</td><td data-l="What you get">${r[2]}</td></tr>`).join('')}</tbody></table><h3>Build notes</h3><ul>${a.notes.map(n=>`<li>${n}</li>`).join('')}</ul>`;
+}
+function gate(done){
+ const x=3+Math.floor(Math.random()*6),y=4+Math.floor(Math.random()*5);
+ const g=document.createElement('div');g.className='gate';
+ g.innerHTML=`<div class="sheet"><div class="row" style="align-items:center;gap:8px;color:var(--s)">${I('shield',26)}<b style="font:800 22px 'Baloo 2';color:var(--st)">Grown-ups only</b></div><p class="sm" style="margin-top:6px">Answer to continue. This keeps purchases and settings away from little fingers.</p><p style="font:800 30px 'Baloo 2';margin:14px 0 8px">What is ${x} × ${y}?</p><input class="inp" id="gate-in" type="number" inputmode="numeric" aria-label="Answer"><p class="res no" id="gerr"></p><div class="row"><button class="btn2" data-g="0">Cancel</button><button class="btn" data-g="1">Continue</button></div></div>`;
+ scr.appendChild(g);const inp=g.querySelector('#gate-in');setTimeout(()=>inp.focus(),50);
+ const ok=()=>{if(+inp.value===x*y){g.remove();done()}else{g.querySelector('#gerr').textContent='Not quite. Try again.';inp.select()}};
+ g.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g==='0')g.remove();else ok()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+}
+function setApp(k){
+ clearT();st.app=k;document.body.dataset.app=k;scr.className='scr '+k;
+ document.querySelectorAll('.scr .gate').forEach(g=>g.remove());
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.app===k));
+ if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);
+ go(st.scr[k],1);
+}
+function playStory(){
+ const sp=st.sp;const ws=[...document.querySelectorAll('#story .w')];let i=0;
+ sp.playing=true;const b=view.querySelector('.pl');if(b)b.innerHTML=I('pause',30);
+ sp.iv=setInterval(()=>{ws.forEach(w=>w.classList.remove('on'));if(i<ws.length){ws[i].classList.add('on');i++}else{clearInterval(sp.iv);if(sp.page<3){sp.page++;go('player');playStory()}else{sp.playing=false;const p=view.querySelector('.pl');if(p)p.innerHTML=I('play',30);toast('The end. Screen dims in 10 seconds.')}}},260);
+}
+
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setApp(t.dataset.app)});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)go(b.dataset.jump)});
+scr.addEventListener('input',e=>{if(e.target.id==='ak-name')st.ak.name=e.target.value.trim()||'Jasleen';if(e.target.id==='sp-name')st.sp.name=e.target.value.trim()||'Meher'});
+scr.addEventListener('click',e=>{
+ if(e.target.closest('.gate'))return;
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+ if(act==='chip'){const p=b.parentElement;if(p.hasAttribute('data-single'))p.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.toggle('on',p.hasAttribute('data-single')||!b.classList.contains('on'))}
+ else if(act==='plan'){b.parentElement.querySelectorAll('.plan').forEach(c=>c.classList.remove('on'));b.classList.add('on')}
+ else if(act==='sw')b.classList.toggle('on')
+ else if(act==='snd'){b.classList.remove('play');void b.offsetWidth;b.classList.add('play');toast('Playing audio (simulated in prototype)')}
+ else if(act==='clr')st.trace&&st.trace.clear()
+ else if(act==='chk'){const n=st.trace?st.trace.n():0,r=document.getElementById('tres');if(n<25){r.className='res no';r.textContent='Keep going, follow the faint letter.'}else{r.className='res ok';r.innerHTML=`${n>60?'3':'2'} stars! Smooth strokes. <button class="btn" data-go="quiz">Next: quiz</button>`}}
+ else if(act==='qz'){const r=document.getElementById('qres');view.querySelectorAll('.opt').forEach(o=>o.classList.remove('no'));if(b.dataset.c==='1'){b.classList.add('ok');r.className='res ok';r.textContent='Shabaash! That is Kakka.';document.getElementById('qnext').innerHTML=`<button class="btn" data-go="speak">Continue</button>`}else{b.classList.add('no');r.className='res no';r.textContent=`That one is ${b.dataset.n}. Listen again.`}}
+ else if(act==='mic'){if(b.classList.contains('lis'))return;b.classList.add('lis');document.getElementById('mres').textContent='Listening…';timers.push(setTimeout(()=>{b.classList.remove('lis');document.getElementById('mres').textContent='';document.getElementById('mout').innerHTML=`<div class="wavef">${[12,22,34,18,30,38,24,14,28,20,10].map(h=>`<i style="height:${h}px"></i>`).join('')}</div><div class="card" style="text-align:center"><b style="font:800 28px 'Baloo 2';color:var(--a)">4 of 5</b><p class="sm" style="margin-top:2px">Great! Stretch the "e" a little longer: <b class="gur" style="font-size:18px;color:var(--st)">ਸੇ</b>-ਬ</p></div><div class="row"><button class="btn2" data-act="retry">Try again</button><button class="btn" data-go="done">Done</button></div>`},1800))}
+ else if(act==='retry')go('speak')
+ else if(act==='pg'){clearT();st.sp.page=Math.max(0,Math.min(3,st.sp.page+ +b.dataset.d));go('player')}
+ else if(act==='play'){if(st.sp.playing){clearT();b.innerHTML=I('play',30)}else playStory()}
+ else if(act==='save'){toast('Saved to library');timers.push(setTimeout(()=>go('library'),900))}
+ else if(act==='recstart'){document.getElementById('recbox').innerHTML=`<p class="lbl">Read these lines aloud, in your normal bedtime voice</p><div class="quote">"Once upon a time, a little star wanted to see the sea. It slid down a moonbeam, very quietly, so nobody would wake up."</div><label class="chk"><input type="checkbox" id="cons" checked><span>This is my own voice. I agree to it being used only for my family's stories, and I can delete it anytime.</span></label><button class="btn" data-act="recgo">${I('mic',22)}Start recording · 30 sec</button>`}
+ else if(act==='recgo'){if(!document.getElementById('cons').checked){toast('Consent is needed to clone a voice');return}b.textContent='Recording… 0:30';b.disabled=true;timers.push(setTimeout(()=>{b.textContent='Mamma\'s voice is ready';toast('Voice ready in about 2 minutes (simulated)')},1800))}
+ else if(act==='ch'){const s=scenes[st.kt.scene],o=s.opts[+b.dataset.k],fb=document.getElementById('fb');view.querySelectorAll('.copt').forEach(c=>c.classList.remove('no'));if(o[1]){b.classList.add('ok');fb.innerHTML=`<div class="fb ok">${o[2]}</div><button class="btn" data-go="reward">Collect reward</button>`}else{b.classList.add('no');fb.innerHTML=`<div class="fb no">${o[2]}</div>`}}
+ else if(act==='buy'){gate(()=>toast('Purchase confirmed. Prototype only, no real charge.'))}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(apps[h]&&h!==st.app)setApp(h)});
+const h0=location.hash.slice(1);setApp(apps[h0]?h0:'akhar');
+}
+</script>
+</body>
+</html>
