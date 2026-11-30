@@ -67,6 +67,7 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                       name: card.name.of(language),
                       art: card.art,
                       found: progress.requireValue.hasCard(card.id),
+                      language: language,
                     ),
                 ],
               ),

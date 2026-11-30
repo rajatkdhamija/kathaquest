@@ -71,7 +71,7 @@ class QuestMapScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(realm.title.of(language), style: AppText.display(18)),
+                                Text(realm.title.of(language), style: AppText.heading(language, 18)),
                                 Text('Included in All access', style: AppText.muted),
                               ],
                             ),
@@ -161,7 +161,7 @@ class _RealmCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(realm.title.of(language), style: AppText.display(18)),
+                Text(realm.title.of(language), style: AppText.heading(language, 18)),
                 Text(
                   '${count.done} of ${count.total} ${realm.id == 'sakhis' ? 'sakhis' : 'chapters'}',
                   style: AppText.muted,

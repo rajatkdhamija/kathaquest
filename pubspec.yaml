@@ -28,13 +28,26 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
+    - assets/audio/en/
+    - assets/audio/hi/
+    - assets/audio/pa/
     - assets/cards/
     - assets/content/
     - assets/icons/
     - assets/scenes/ramayana-04-setu/
     - assets/scenes/sakhis-01-bhai-lalo/
     - assets/google_fonts/
+
+# App icon: `dart run flutter_launcher_icons` (sources rendered from store/src/icon.html)
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "store/src/icon-1024.png"
+  adaptive_icon_background: "#0F6B6B"
+  adaptive_icon_foreground: "store/src/icon-fg-1024.png"
+  remove_alpha_ios: true

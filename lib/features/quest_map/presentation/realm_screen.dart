@@ -53,7 +53,7 @@ class RealmScreen extends ConsumerWidget {
             final cardsFound = library.cardsOf(realm.id).where((card) => progress.requireValue.hasCard(card.id)).length;
             return Column(
               children: [
-                ScreenHeader(title: realm.title.of(language), onBack: () => goBack(context)),
+                ScreenHeader(title: realm.title.of(language), language: language, onBack: () => goBack(context)),
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(AppSizes.pagePadding, 0, AppSizes.pagePadding, 24),
@@ -69,7 +69,7 @@ class RealmScreen extends ConsumerWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   if (!realm.subtitle.isEmpty)
-                                    Text(realm.subtitle.of(language), style: AppText.display(20)),
+                                    Text(realm.subtitle.of(language), style: AppText.heading(language, 20)),
                                   Text(
                                     '${count.done} of ${count.total} done · $cardsFound '
                                     '${cardsFound == 1 ? 'card' : 'cards'} found',

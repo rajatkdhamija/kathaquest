@@ -38,6 +38,14 @@ abstract final class AppText {
     StoryLanguage.pa => gurmukhi(size, color: color, weight: FontWeight.w600),
   };
 
+  /// A heading in [language]: Baloo 2 for English, and fonts that have the
+  /// letters for Hindi and Punjabi (Baloo 2 has neither).
+  static TextStyle heading(StoryLanguage language, double size, {Color color = AppColors.text}) => switch (language) {
+    StoryLanguage.en => display(size, color: color),
+    StoryLanguage.hi => devanagari(size * 0.92, color: color, weight: FontWeight.w700).copyWith(height: 1.3),
+    StoryLanguage.pa => gurmukhi(size, color: color, weight: FontWeight.w800).copyWith(height: 1.2),
+  };
+
   static TextStyle get title => display(26);
 
   static TextStyle get sectionLabel => body(14, color: AppColors.muted, weight: FontWeight.w800);

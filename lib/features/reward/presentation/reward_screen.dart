@@ -54,7 +54,12 @@ class RewardScreen extends ConsumerWidget {
             Center(
               child: SizedBox(
                 width: 160,
-                child: CollectibleCardTile(name: card?.name.of(language) ?? '', art: card?.art ?? '', found: true),
+                child: CollectibleCardTile(
+                  name: card?.name.of(language) ?? '',
+                  art: card?.art ?? '',
+                  found: true,
+                  language: language,
+                ),
               ),
             ),
             const SizedBox(height: 16),

@@ -149,6 +149,7 @@ final class Scene {
     required this.art,
     required this.artState,
     required this.audio,
+    this.audioGentle = const LocalizedText({}),
     this.image,
     required this.text,
     required this.textGentle,
@@ -163,6 +164,7 @@ final class Scene {
       artState: _optionalString(json, 'artState'),
       image: _optionalString(json, 'image'),
       audio: _text(json, 'audio', required: false),
+      audioGentle: _text(json, 'audioGentle', required: false),
       text: _text(json, 'text'),
       textGentle: _text(json, 'textGentle', required: false),
       choice: choice == null ? null : StoryChoice.fromJson(choice),
@@ -178,8 +180,11 @@ final class Scene {
   /// A still picture (bundled `assets/...svg`) shown until the Rive scene exists.
   final String? image;
 
-  /// Narration audio Storage paths per language.
+  /// Narration audio paths per language (bundled under `assets/`).
   final LocalizedText audio;
+
+  /// Narration of [textGentle], when the scene has one.
+  final LocalizedText audioGentle;
 
   final LocalizedText text;
 
@@ -190,6 +195,8 @@ final class Scene {
   final StoryChoice? choice;
 
   LocalizedText textFor(AgeMode mode) => mode == AgeMode.gentle && !textGentle.isEmpty ? textGentle : text;
+
+  LocalizedText audioFor(AgeMode mode) => mode == AgeMode.gentle && !audioGentle.isEmpty ? audioGentle : audio;
 }
 
 /// The value a chapter teaches, shown as a badge on the reward screen.

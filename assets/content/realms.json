@@ -8,7 +8,9 @@
       "pa": "ਰਾਮਾਇਣ"
     },
     "subtitle": {
-      "en": "The journey to Lanka"
+      "en": "The journey to Lanka",
+      "hi": "लंका की यात्रा",
+      "pa": "ਲੰਕਾ ਦੀ ਯਾਤਰਾ"
     },
     "icon": "bow",
     "color": "#FDE7E3",
@@ -24,7 +26,9 @@
       "pa": "ਮਹਾਂਭਾਰਤ"
     },
     "subtitle": {
-      "en": "Arjuna and his brothers"
+      "en": "Arjuna and his brothers",
+      "hi": "अर्जुन और उनके भाई",
+      "pa": "ਅਰਜੁਨ ਅਤੇ ਉਸਦੇ ਭਰਾ"
     },
     "icon": "wheel",
     "color": "#FDF1D6",
@@ -40,7 +44,9 @@
       "pa": "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੀਆਂ ਸਾਖੀਆਂ"
     },
     "subtitle": {
-      "en": "Stories from Guru Ji's travels"
+      "en": "Stories from Guru Ji's travels",
+      "hi": "गुरु जी की यात्राओं की साखियाँ",
+      "pa": "ਗੁਰੂ ਜੀ ਦੀਆਂ ਉਦਾਸੀਆਂ ਦੀਆਂ ਸਾਖੀਆਂ"
     },
     "icon": "fields",
     "color": "#DCF1EA",

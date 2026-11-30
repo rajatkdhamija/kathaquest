@@ -98,8 +98,8 @@ class _ChapterPlayerState extends ConsumerState<ChapterPlayer> {
     super.dispose();
   }
 
-  Future<void> _listen(StoryLanguage language) async {
-    final played = await _audio.play(_run.scene.audio.of(language));
+  Future<void> _listen(StoryPrefs prefs) async {
+    final played = await _audio.play(_run.scene.audioFor(prefs.ageMode).of(prefs.language));
     if (mounted) setState(() => _noAudio = !played);
   }
 
@@ -150,6 +150,7 @@ class _ChapterPlayerState extends ConsumerState<ChapterPlayer> {
       children: [
         ScreenHeader(
           title: chapter.title.of(language),
+          language: language,
           onBack: () => goBack(context),
           trailing: Text(
             '${_run.sceneIndex + 1}/${chapter.scenes.length}',
@@ -167,7 +168,7 @@ class _ChapterPlayerState extends ConsumerState<ChapterPlayer> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _ListenButton(onPressed: () => _listen(language)),
+                  _ListenButton(onPressed: () => _listen(prefs)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -181,7 +182,7 @@ class _ChapterPlayerState extends ConsumerState<ChapterPlayer> {
               Text(scene.textFor(prefs.ageMode).of(language), style: AppText.story(language, 18)),
               if (choice != null) ...[
                 const SizedBox(height: 14),
-                Text(choice.question.of(language), style: AppText.display(19)),
+                Text(choice.question.of(language), style: AppText.heading(language, 19)),
                 for (final (index, option) in choice.options.indexed)
                   ChoiceButton(
                     label: option.text.of(language),

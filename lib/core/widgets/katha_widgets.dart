@@ -16,9 +16,18 @@ void goBack(BuildContext context, {String fallback = '/quests'}) {
 
 /// A screen header: back button, title and an optional trailing widget.
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({required this.title, required this.onBack, this.trailing, super.key});
+  const ScreenHeader({
+    required this.title,
+    required this.onBack,
+    this.trailing,
+    this.language = StoryLanguage.en,
+    super.key,
+  });
 
   final String title;
+
+  /// The language of [title], for the right font.
+  final StoryLanguage language;
   final VoidCallback onBack;
   final Widget? trailing;
 
@@ -37,7 +46,7 @@ class ScreenHeader extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           Expanded(
-            child: Text(title, style: AppText.display(20), maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: Text(title, style: AppText.heading(language, 20), maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
           ?trailing,
         ],
@@ -175,9 +184,16 @@ class ChoiceChips<T> extends StatelessWidget {
 /// A collectible card: gold-to-vermilion frame when found, grey silhouette
 /// with "???" when not.
 class CollectibleCardTile extends StatelessWidget {
-  const CollectibleCardTile({required this.name, required this.art, required this.found, super.key});
+  const CollectibleCardTile({
+    required this.name,
+    required this.art,
+    required this.found,
+    this.language = StoryLanguage.en,
+    super.key,
+  });
 
   final String name;
+  final StoryLanguage language;
   final String art;
   final bool found;
 
@@ -217,7 +233,11 @@ class CollectibleCardTile extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: AppText.display(13, color: found ? Colors.white : AppColors.muted),
+                  style: AppText.heading(
+                    found ? language : StoryLanguage.en,
+                    13,
+                    color: found ? Colors.white : AppColors.muted,
+                  ),
                 ),
               ),
             ],

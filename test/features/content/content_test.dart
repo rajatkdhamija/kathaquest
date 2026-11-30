@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kathaquest/core/theme/app_text.dart';
 import 'package:kathaquest/features/content/data/content_repository.dart';
@@ -52,10 +54,53 @@ void main() {
       }
     });
 
+    test('every scene has narration in every language, bundled with the app', () async {
+      final manifest = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
+      for (final chapter in library.chapters) {
+        for (final scene in chapter.scenes) {
+          for (final mode in AgeMode.values) {
+            for (final language in StoryLanguage.values) {
+              final path = scene.audioFor(mode).values[language.name];
+              expect(path, isNotNull, reason: '${chapter.id}/${scene.id} ${mode.name} ${language.name}');
+              expect(manifest, contains('assets/$path'));
+            }
+          }
+          expect(scene.audioGentle.isEmpty, scene.textGentle.isEmpty, reason: '${chapter.id}/${scene.id}');
+        }
+      }
+    });
+
     test('content waits for sign-in before using Firestore', () async {
       final device = BundledContentRepository(includeUnreviewed: true);
       final offline = AccountContentRepository(Future.value(false), cloud: _Throwing(), device: device);
       expect((await offline.load()).chapters, hasLength(2));
+    });
+
+    test('every story text is in English, Hindi and Punjabi', () {
+      for (final chapter in library.chapters) {
+        final texts = <String, LocalizedText>{
+          'title': chapter.title,
+          'value': chapter.reward.value.name,
+          'meaning': chapter.reward.value.meaning,
+          'talk': chapter.reward.talkPrompt,
+          for (final scene in chapter.scenes) ...{
+            '${scene.id}.text': scene.text,
+            if (!scene.textGentle.isEmpty) '${scene.id}.gentle': scene.textGentle,
+            if (scene.choice case final choice?) ...{
+              '${scene.id}.question': choice.question,
+              for (final (index, option) in choice.options.indexed) ...{
+                '${scene.id}.option$index': option.text,
+                '${scene.id}.feedback$index': option.feedback,
+              },
+            },
+          },
+        };
+        for (final MapEntry(key: field, value: text) in texts.entries) {
+          for (final language in StoryLanguage.values) {
+            expect(text.has(language), isTrue, reason: '${chapter.id} $field ${language.name}');
+          }
+        }
+      }
     });
 
     test('the first chapter of a realm is free', () {

@@ -21,32 +21,46 @@
         "art": "rive/ramayana/setu.riv",
         "artState": "shore",
         "audio": {
-          "en": "audio/en/ramayana-04-setu-s1.mp3"
+          "en": "audio/en/ramayana-04-setu-s1.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s1.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s1.mp3"
         },
         "text": {
-          "en": "Ram, Lakshman and the vanara army reach the edge of the sea. Far across the water is Lanka, where Ravana is keeping Sita. There is no boat big enough for a whole army."
+          "en": "Ram, Lakshman and the vanara army reach the edge of the sea. Far across the water is Lanka, where Ravana is keeping Sita. There is no boat big enough for a whole army.",
+          "hi": "राम, लक्ष्मण और वानर सेना समुद्र के किनारे पहुँचते हैं। पानी के बहुत दूर उस पार लंका है, जहाँ रावण ने सीता को रखा है। पूरी सेना के लिए इतनी बड़ी कोई नाव नहीं है।",
+          "pa": "ਰਾਮ, ਲਕਸ਼ਮਣ ਅਤੇ ਵਾਨਰ ਸੈਨਾ ਸਮੁੰਦਰ ਦੇ ਕੰਢੇ ਪਹੁੰਚਦੇ ਹਨ। ਪਾਣੀ ਦੇ ਬਹੁਤ ਦੂਰ ਪਾਰ ਲੰਕਾ ਹੈ, ਜਿੱਥੇ ਰਾਵਣ ਨੇ ਸੀਤਾ ਨੂੰ ਰੱਖਿਆ ਹੋਇਆ ਹੈ। ਸਾਰੀ ਸੈਨਾ ਲਈ ਇੰਨੀ ਵੱਡੀ ਕੋਈ ਕਿਸ਼ਤੀ ਨਹੀਂ ਹੈ।"
         },
         "choice": {
           "question": {
-            "en": "What does Ram do first?"
+            "en": "What does Ram do first?",
+            "hi": "राम सबसे पहले क्या करते हैं?",
+            "pa": "ਰਾਮ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਕੀ ਕਰਦੇ ਹਨ?"
           },
           "options": [
             {
               "text": {
-                "en": "Tell everyone to swim across"
+                "en": "Tell everyone to swim across",
+                "hi": "सबको तैरकर पार जाने को कहते हैं",
+                "pa": "ਸਭ ਨੂੰ ਤੈਰ ਕੇ ਪਾਰ ਜਾਣ ਲਈ ਕਹਿੰਦੇ ਹਨ"
               },
               "correct": false,
               "feedback": {
-                "en": "The sea is far too wide to swim, even for strong vanaras. Ram tried another way first."
+                "en": "The sea is far too wide to swim, even for strong vanaras. Ram tried another way first.",
+                "hi": "समुद्र तैरने के लिए बहुत चौड़ा है, बलवान वानरों के लिए भी। राम ने पहले कोई और रास्ता अपनाया।",
+                "pa": "ਸਮੁੰਦਰ ਤੈਰਨ ਲਈ ਬਹੁਤ ਚੌੜਾ ਹੈ, ਤਾਕਤਵਰ ਵਾਨਰਾਂ ਲਈ ਵੀ। ਰਾਮ ਨੇ ਪਹਿਲਾਂ ਕੋਈ ਹੋਰ ਰਾਹ ਅਪਣਾਇਆ।"
               }
             },
             {
               "text": {
-                "en": "Pray to Samudra, the god of the ocean"
+                "en": "Pray to Samudra, the god of the ocean",
+                "hi": "समुद्र के देवता, समुद्र देव से प्रार्थना करते हैं",
+                "pa": "ਸਮੁੰਦਰ ਦੇ ਦੇਵਤਾ, ਸਮੁੰਦਰ ਦੇਵ ਅੱਗੇ ਪ੍ਰਾਰਥਨਾ ਕਰਦੇ ਹਨ"
               },
               "correct": true,
               "feedback": {
-                "en": "Yes. Ram sat by the shore and prayed to the ocean for three days."
+                "en": "Yes. Ram sat by the shore and prayed to the ocean for three days.",
+                "hi": "हाँ। राम ने किनारे पर बैठकर तीन दिन तक समुद्र से प्रार्थना की।",
+                "pa": "ਹਾਂ। ਰਾਮ ਨੇ ਕੰਢੇ 'ਤੇ ਬੈਠ ਕੇ ਤਿੰਨ ਦਿਨ ਸਮੁੰਦਰ ਅੱਗੇ ਪ੍ਰਾਰਥਨਾ ਕੀਤੀ।"
               }
             }
           ]
@@ -58,25 +72,40 @@
         "art": "rive/ramayana/setu.riv",
         "artState": "samudra",
         "audio": {
-          "en": "audio/en/ramayana-04-setu-s2.mp3"
+          "en": "audio/en/ramayana-04-setu-s2.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s2.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s2.mp3"
         },
         "text": {
-          "en": "Ram prays for three days, but the waves do not answer. At last Ram lifts his bow, and Samudra, the god of the ocean, rises from the water. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\""
+          "en": "Ram prays for three days, but the waves do not answer. At last Ram lifts his bow, and Samudra, the god of the ocean, rises from the water. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\"",
+          "hi": "राम तीन दिन तक प्रार्थना करते हैं, पर लहरें कोई उत्तर नहीं देतीं। आख़िर राम अपना धनुष उठाते हैं, और समुद्र के देवता समुद्र देव पानी से निकल आते हैं। वे कहते हैं, \"नल पुल बना सकते हैं, और मैं हर पत्थर को थामे रखूँगा।\"",
+          "pa": "ਰਾਮ ਤਿੰਨ ਦਿਨ ਪ੍ਰਾਰਥਨਾ ਕਰਦੇ ਹਨ, ਪਰ ਲਹਿਰਾਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਦਿੰਦੀਆਂ। ਆਖ਼ਰ ਰਾਮ ਆਪਣਾ ਧਨੁਸ਼ ਚੁੱਕਦੇ ਹਨ, ਅਤੇ ਸਮੁੰਦਰ ਦੇ ਦੇਵਤਾ ਸਮੁੰਦਰ ਦੇਵ ਪਾਣੀ ਵਿੱਚੋਂ ਨਿਕਲ ਆਉਂਦੇ ਹਨ। ਉਹ ਕਹਿੰਦੇ ਹਨ, \"ਨਲ ਪੁਲ ਬਣਾ ਸਕਦਾ ਹੈ, ਅਤੇ ਮੈਂ ਹਰ ਪੱਥਰ ਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖਾਂਗਾ।\""
         },
         "textGentle": {
-          "en": "Ram prays to the ocean for three days. Then Samudra, the god of the ocean, rises from the waves. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\""
+          "en": "Ram prays to the ocean for three days. Then Samudra, the god of the ocean, rises from the waves. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\"",
+          "hi": "राम तीन दिन तक समुद्र से प्रार्थना करते हैं। फिर समुद्र के देवता समुद्र देव लहरों से निकल आते हैं। वे कहते हैं, \"नल पुल बना सकते हैं, और मैं हर पत्थर को थामे रखूँगा।\"",
+          "pa": "ਰਾਮ ਤਿੰਨ ਦਿਨ ਸਮੁੰਦਰ ਅੱਗੇ ਪ੍ਰਾਰਥਨਾ ਕਰਦੇ ਹਨ। ਫਿਰ ਸਮੁੰਦਰ ਦੇ ਦੇਵਤਾ ਸਮੁੰਦਰ ਦੇਵ ਲਹਿਰਾਂ ਵਿੱਚੋਂ ਨਿਕਲ ਆਉਂਦੇ ਹਨ। ਉਹ ਕਹਿੰਦੇ ਹਨ, \"ਨਲ ਪੁਲ ਬਣਾ ਸਕਦਾ ਹੈ, ਅਤੇ ਮੈਂ ਹਰ ਪੱਥਰ ਨੂੰ ਸੰਭਾਲ ਕੇ ਰੱਖਾਂਗਾ।\""
         },
-        "image": "assets/scenes/ramayana-04-setu/s2.svg"
+        "image": "assets/scenes/ramayana-04-setu/s2.svg",
+        "audioGentle": {
+          "en": "audio/en/ramayana-04-setu-s2-gentle.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s2-gentle.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s2-gentle.mp3"
+        }
       },
       {
         "id": "s3",
         "art": "rive/ramayana/setu.riv",
         "artState": "building",
         "audio": {
-          "en": "audio/en/ramayana-04-setu-s3.mp3"
+          "en": "audio/en/ramayana-04-setu-s3.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s3.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s3.mp3"
         },
         "text": {
-          "en": "The vanaras carry rocks and whole trees to the sea, and Nala shows them where each one goes. In many tellings they write Ram's name on every stone, and the stones float."
+          "en": "The vanaras carry rocks and whole trees to the sea, and Nala shows them where each one goes. In many tellings they write Ram's name on every stone, and the stones float.",
+          "hi": "वानर समुद्र तक चट्टानें और पूरे-पूरे पेड़ ले जाते हैं, और नल उन्हें बताते हैं कि हर एक कहाँ रखना है। कई कथाओं में वे हर पत्थर पर राम का नाम लिखते हैं, और पत्थर तैरने लगते हैं।",
+          "pa": "ਵਾਨਰ ਸਮੁੰਦਰ ਤੱਕ ਚੱਟਾਨਾਂ ਅਤੇ ਪੂਰੇ-ਪੂਰੇ ਰੁੱਖ ਲੈ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਨਲ ਉਹਨਾਂ ਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਹਰ ਇੱਕ ਕਿੱਥੇ ਰੱਖਣਾ ਹੈ। ਕਈ ਕਥਾਵਾਂ ਵਿੱਚ ਉਹ ਹਰ ਪੱਥਰ 'ਤੇ ਰਾਮ ਦਾ ਨਾਮ ਲਿਖਦੇ ਹਨ, ਅਤੇ ਪੱਥਰ ਤੈਰਨ ਲੱਗਦੇ ਹਨ।"
         },
         "image": "assets/scenes/ramayana-04-setu/s3.svg"
       },
@@ -85,41 +114,59 @@
         "art": "rive/ramayana/setu.riv",
         "artState": "squirrel_idle",
         "audio": {
-          "en": "audio/en/ramayana-04-setu-s4.mp3"
+          "en": "audio/en/ramayana-04-setu-s4.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s4.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s4.mp3"
         },
         "text": {
-          "en": "The vanaras are carrying huge rocks to build the bridge across the sea to Lanka. A tiny squirrel watches from the shore. She wants to help too."
+          "en": "The vanaras are carrying huge rocks to build the bridge across the sea to Lanka. A tiny squirrel watches from the shore. She wants to help too.",
+          "hi": "वानर लंका तक समुद्र पर पुल बनाने के लिए बड़ी-बड़ी चट्टानें ढो रहे हैं। किनारे से एक नन्ही गिलहरी देख रही है। वह भी मदद करना चाहती है।",
+          "pa": "ਵਾਨਰ ਲੰਕਾ ਤੱਕ ਸਮੁੰਦਰ 'ਤੇ ਪੁਲ ਬਣਾਉਣ ਲਈ ਵੱਡੀਆਂ-ਵੱਡੀਆਂ ਚੱਟਾਨਾਂ ਢੋ ਰਹੇ ਹਨ। ਕੰਢੇ ਤੋਂ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਗਲਹਿਰੀ ਵੇਖ ਰਹੀ ਹੈ। ਉਹ ਵੀ ਮਦਦ ਕਰਨਾ ਚਾਹੁੰਦੀ ਹੈ।"
         },
         "choice": {
           "question": {
-            "en": "How can she help?"
+            "en": "How can she help?",
+            "hi": "वह कैसे मदद कर सकती है?",
+            "pa": "ਉਹ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦੀ ਹੈ?"
           },
           "options": [
             {
               "text": {
-                "en": "Carry a big rock like the vanaras"
+                "en": "Carry a big rock like the vanaras",
+                "hi": "वानरों की तरह बड़ी चट्टान उठाए",
+                "pa": "ਵਾਨਰਾਂ ਵਾਂਗ ਵੱਡੀ ਚੱਟਾਨ ਚੁੱਕੇ"
               },
               "correct": false,
               "feedback": {
-                "en": "Too heavy for a squirrel! Think of something only a small animal could do."
+                "en": "Too heavy for a squirrel! Think of something only a small animal could do.",
+                "hi": "गिलहरी के लिए बहुत भारी! कुछ ऐसा सोचो जो सिर्फ़ एक छोटा जानवर कर सके।",
+                "pa": "ਗਲਹਿਰੀ ਲਈ ਬਹੁਤ ਭਾਰੀ! ਕੁਝ ਅਜਿਹਾ ਸੋਚੋ ਜੋ ਸਿਰਫ਼ ਇੱਕ ਛੋਟਾ ਜਾਨਵਰ ਕਰ ਸਕੇ।"
               }
             },
             {
               "text": {
-                "en": "Roll in the sand, then shake it between the stones"
+                "en": "Roll in the sand, then shake it between the stones",
+                "hi": "रेत में लोटे, फिर उसे पत्थरों के बीच झाड़ दे",
+                "pa": "ਰੇਤ ਵਿੱਚ ਲੋਟਣੀਆਂ ਲਵੇ, ਫਿਰ ਉਸਨੂੰ ਪੱਥਰਾਂ ਵਿਚਕਾਰ ਝਾੜ ਦੇਵੇ"
               },
               "correct": true,
               "feedback": {
-                "en": "That is exactly what she did! Ram stroked her back gently, and the story says that is why squirrels have stripes."
+                "en": "That is exactly what she did! Ram stroked her back gently, and the story says that is why squirrels have stripes.",
+                "hi": "उसने बिल्कुल यही किया! राम ने प्यार से उसकी पीठ सहलाई, और कथा कहती है कि इसीलिए गिलहरियों पर धारियाँ होती हैं।",
+                "pa": "ਉਸਨੇ ਬਿਲਕੁਲ ਇਹੀ ਕੀਤਾ! ਰਾਮ ਨੇ ਪਿਆਰ ਨਾਲ ਉਸਦੀ ਪਿੱਠ ਪਲੋਸੀ, ਅਤੇ ਕਥਾ ਕਹਿੰਦੀ ਹੈ ਕਿ ਇਸੇ ਲਈ ਗਲਹਿਰੀਆਂ ਉੱਤੇ ਧਾਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ।"
               }
             },
             {
               "text": {
-                "en": "Go home, she is too small to matter"
+                "en": "Go home, she is too small to matter",
+                "hi": "घर चली जाए, वह इतनी छोटी है कि उससे कुछ नहीं होगा",
+                "pa": "ਘਰ ਚਲੀ ਜਾਵੇ, ਉਹ ਇੰਨੀ ਛੋਟੀ ਹੈ ਕਿ ਉਸ ਨਾਲ ਕੁਝ ਨਹੀਂ ਹੋਣਾ"
               },
               "correct": false,
               "feedback": {
-                "en": "Even small help matters in this story. Try again."
+                "en": "Even small help matters in this story. Try again.",
+                "hi": "इस कथा में छोटी मदद भी मायने रखती है। फिर से कोशिश करो।",
+                "pa": "ਇਸ ਕਥਾ ਵਿੱਚ ਛੋਟੀ ਮਦਦ ਵੀ ਮਾਇਨੇ ਰੱਖਦੀ ਹੈ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
               }
             }
           ]
@@ -131,10 +178,14 @@
         "art": "rive/ramayana/setu.riv",
         "artState": "bridge_done",
         "audio": {
-          "en": "audio/en/ramayana-04-setu-s5.mp3"
+          "en": "audio/en/ramayana-04-setu-s5.mp3",
+          "hi": "audio/hi/ramayana-04-setu-s5.mp3",
+          "pa": "audio/pa/ramayana-04-setu-s5.mp3"
         },
         "text": {
-          "en": "In five days the bridge reaches all the way to Lanka. The whole army walks across the sea, ready to bring Sita home."
+          "en": "In five days the bridge reaches all the way to Lanka. The whole army walks across the sea, ready to bring Sita home.",
+          "hi": "पाँच दिनों में पुल लंका तक पहुँच जाता है। पूरी सेना समुद्र पार करती है, सीता को घर वापस लाने के लिए तैयार।",
+          "pa": "ਪੰਜ ਦਿਨਾਂ ਵਿੱਚ ਪੁਲ ਲੰਕਾ ਤੱਕ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ। ਸਾਰੀ ਸੈਨਾ ਸਮੁੰਦਰ ਪਾਰ ਕਰਦੀ ਹੈ, ਸੀਤਾ ਨੂੰ ਘਰ ਵਾਪਸ ਲਿਆਉਣ ਲਈ ਤਿਆਰ।"
         },
         "image": "assets/scenes/ramayana-04-setu/s5.svg"
       }
@@ -143,14 +194,20 @@
       "cardId": "gilhari",
       "value": {
         "name": {
-          "en": "Seva"
+          "en": "Seva",
+          "hi": "सेवा",
+          "pa": "ਸੇਵਾ"
         },
         "meaning": {
-          "en": "Helping, even when your help is small"
+          "en": "Helping, even when your help is small",
+          "hi": "मदद करना, चाहे तुम्हारी मदद छोटी ही क्यों न हो",
+          "pa": "ਮਦਦ ਕਰਨਾ, ਭਾਵੇਂ ਤੁਹਾਡੀ ਮਦਦ ਛੋਟੀ ਹੀ ਕਿਉਂ ਨਾ ਹੋਵੇ"
         }
       },
       "talkPrompt": {
-        "en": "When did you help someone, even in a small way?"
+        "en": "When did you help someone, even in a small way?",
+        "hi": "तुमने कब किसी की मदद की, चाहे छोटे से तरीके से ही?",
+        "pa": "ਤੁਸੀਂ ਕਦੋਂ ਕਿਸੇ ਦੀ ਮਦਦ ਕੀਤੀ, ਭਾਵੇਂ ਛੋਟੇ ਜਿਹੇ ਤਰੀਕੇ ਨਾਲ ਹੀ?"
       },
       "stars": 40
     }
@@ -177,10 +234,14 @@
         "art": "rive/sakhis/lalo.riv",
         "artState": "lalo_home",
         "audio": {
-          "en": "audio/en/sakhis-01-bhai-lalo-s1.mp3"
+          "en": "audio/en/sakhis-01-bhai-lalo-s1.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s1.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s1.mp3"
         },
         "text": {
-          "en": "Guru Nanak Dev Ji and his companion Bhai Mardana come to the town of Saidpur. Guru Ji stays in the small home of Bhai Lalo, a carpenter who earns his living by honest, hard work."
+          "en": "Guru Nanak Dev Ji and his companion Bhai Mardana come to the town of Saidpur. Guru Ji stays in the small home of Bhai Lalo, a carpenter who earns his living by honest, hard work.",
+          "hi": "गुरु नानक देव जी अपने साथी भाई मरदाना के साथ सैदपुर नगर आते हैं। गुरु जी भाई लालो के छोटे से घर में ठहरते हैं। भाई लालो एक बढ़ई हैं, जो ईमानदारी और मेहनत से अपनी रोज़ी कमाते हैं।",
+          "pa": "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਆਪਣੇ ਸਾਥੀ ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਨਾਲ ਸੈਦਪੁਰ ਨਗਰ ਆਉਂਦੇ ਹਨ। ਗੁਰੂ ਜੀ ਭਾਈ ਲਾਲੋ ਜੀ ਦੇ ਛੋਟੇ ਜਿਹੇ ਘਰ ਠਹਿਰਦੇ ਹਨ। ਭਾਈ ਲਾਲੋ ਜੀ ਤਰਖਾਣ ਹਨ, ਜੋ ਇਮਾਨਦਾਰੀ ਅਤੇ ਮਿਹਨਤ ਨਾਲ ਆਪਣੀ ਰੋਜ਼ੀ ਕਮਾਉਂਦੇ ਹਨ।"
         },
         "image": "assets/scenes/sakhis-01-bhai-lalo/s1.svg"
       },
@@ -189,10 +250,14 @@
         "art": "rive/sakhis/lalo.riv",
         "artState": "feast_hall",
         "audio": {
-          "en": "audio/en/sakhis-01-bhai-lalo-s2.mp3"
+          "en": "audio/en/sakhis-01-bhai-lalo-s2.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s2.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s2.mp3"
         },
         "text": {
-          "en": "Malik Bhago, a rich official of the town, is holding a grand feast. He invites every holy person in Saidpur, and he sends an invitation to Guru Ji too."
+          "en": "Malik Bhago, a rich official of the town, is holding a grand feast. He invites every holy person in Saidpur, and he sends an invitation to Guru Ji too.",
+          "hi": "नगर का एक अमीर अधिकारी, मलिक भागो, एक बड़ा भोज कर रहा है। वह सैदपुर के सब साधु-संतों को बुलाता है, और गुरु जी को भी न्योता भेजता है।",
+          "pa": "ਨਗਰ ਦਾ ਇੱਕ ਅਮੀਰ ਅਧਿਕਾਰੀ, ਮਲਿਕ ਭਾਗੋ, ਇੱਕ ਵੱਡਾ ਭੋਜ ਕਰ ਰਿਹਾ ਹੈ। ਉਹ ਸੈਦਪੁਰ ਦੇ ਸਾਰੇ ਸਾਧੂ-ਸੰਤਾਂ ਨੂੰ ਸੱਦਦਾ ਹੈ, ਅਤੇ ਗੁਰੂ ਜੀ ਨੂੰ ਵੀ ਸੱਦਾ ਭੇਜਦਾ ਹੈ।"
         },
         "image": "assets/scenes/sakhis-01-bhai-lalo/s2.svg"
       },
@@ -201,32 +266,46 @@
         "art": "rive/sakhis/lalo.riv",
         "artState": "two_meals",
         "audio": {
-          "en": "audio/en/sakhis-01-bhai-lalo-s3.mp3"
+          "en": "audio/en/sakhis-01-bhai-lalo-s3.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s3.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s3.mp3"
         },
         "text": {
-          "en": "Guru Nanak Dev Ji does not go to the feast. In Bhai Lalo's home there are only simple rotis, made from his own honest work."
+          "en": "Guru Nanak Dev Ji does not go to the feast. In Bhai Lalo's home there are only simple rotis, made from his own honest work.",
+          "hi": "गुरु नानक देव जी भोज में नहीं जाते। भाई लालो के घर में बस सादी रोटियाँ हैं, जो उनकी अपनी ईमानदार मेहनत से बनी हैं।",
+          "pa": "ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਭੋਜ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦੇ। ਭਾਈ ਲਾਲੋ ਜੀ ਦੇ ਘਰ ਸਿਰਫ਼ ਸਾਦੀਆਂ ਰੋਟੀਆਂ ਹਨ, ਜੋ ਉਹਨਾਂ ਦੀ ਆਪਣੀ ਇਮਾਨਦਾਰ ਕਿਰਤ ਨਾਲ ਬਣੀਆਂ ਹਨ।"
         },
         "choice": {
           "question": {
-            "en": "Which food does Guru Ji choose?"
+            "en": "Which food does Guru Ji choose?",
+            "hi": "गुरु जी कौन सा भोजन चुनते हैं?",
+            "pa": "ਗੁਰੂ ਜੀ ਕਿਹੜਾ ਭੋਜਨ ਚੁਣਦੇ ਹਨ?"
           },
           "options": [
             {
               "text": {
-                "en": "Malik Bhago's grand feast"
+                "en": "Malik Bhago's grand feast",
+                "hi": "मलिक भागो का बड़ा भोज",
+                "pa": "ਮਲਿਕ ਭਾਗੋ ਦਾ ਵੱਡਾ ਭੋਜ"
               },
               "correct": false,
               "feedback": {
-                "en": "Guru Ji did not go to the feast. Think about how each meal was earned."
+                "en": "Guru Ji did not go to the feast. Think about how each meal was earned.",
+                "hi": "गुरु जी भोज में नहीं गए। सोचो, हर भोजन कैसे कमाया गया था।",
+                "pa": "ਗੁਰੂ ਜੀ ਭੋਜ ਵਿੱਚ ਨਹੀਂ ਗਏ। ਸੋਚੋ, ਹਰ ਭੋਜਨ ਕਿਵੇਂ ਕਮਾਇਆ ਗਿਆ ਸੀ।"
               }
             },
             {
               "text": {
-                "en": "Bhai Lalo's simple roti"
+                "en": "Bhai Lalo's simple roti",
+                "hi": "भाई लालो की सादी रोटी",
+                "pa": "ਭਾਈ ਲਾਲੋ ਜੀ ਦੀ ਸਾਦੀ ਰੋਟੀ"
               },
               "correct": true,
               "feedback": {
-                "en": "Yes. Guru Ji ate with Bhai Lalo, because his roti was earned by honest work."
+                "en": "Yes. Guru Ji ate with Bhai Lalo, because his roti was earned by honest work.",
+                "hi": "हाँ। गुरु जी ने भाई लालो के साथ खाना खाया, क्योंकि उनकी रोटी ईमानदार मेहनत से कमाई गई थी।",
+                "pa": "ਹਾਂ। ਗੁਰੂ ਜੀ ਨੇ ਭਾਈ ਲਾਲੋ ਜੀ ਨਾਲ ਭੋਜਨ ਛਕਿਆ, ਕਿਉਂਕਿ ਉਹਨਾਂ ਦੀ ਰੋਟੀ ਇਮਾਨਦਾਰ ਕਿਰਤ ਨਾਲ ਕਮਾਈ ਗਈ ਸੀ।"
               }
             }
           ]
@@ -238,50 +317,75 @@
         "art": "rive/sakhis/lalo.riv",
         "artState": "roti_milk",
         "audio": {
-          "en": "audio/en/sakhis-01-bhai-lalo-s4.mp3"
+          "en": "audio/en/sakhis-01-bhai-lalo-s4.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s4.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s4.mp3"
         },
         "text": {
-          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Blood drips from Malik Bhago's rich food, because it was taken unfairly from poor people."
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Blood drips from Malik Bhago's rich food, because it was taken unfairly from poor people.",
+          "hi": "मलिक भागो नाराज़ होकर पूछता है कि गुरु जी ने एक बढ़ई की सादी रोटी क्यों चुनी। गुरु जी एक हाथ में भाई लालो की रोटी और दूसरे हाथ में मलिक भागो का अमीर भोजन लेकर दबाते हैं। भाई लालो की रोटी से दूध टपकता है। मलिक भागो के अमीर भोजन से खून टपकता है, क्योंकि वह गरीबों से अन्याय करके लिया गया था।",
+          "pa": "ਮਲਿਕ ਭਾਗੋ ਗੁੱਸੇ ਵਿੱਚ ਪੁੱਛਦਾ ਹੈ ਕਿ ਗੁਰੂ ਜੀ ਨੇ ਇੱਕ ਤਰਖਾਣ ਦੀ ਸਾਦੀ ਰੋਟੀ ਕਿਉਂ ਚੁਣੀ। ਗੁਰੂ ਜੀ ਇੱਕ ਹੱਥ ਵਿੱਚ ਭਾਈ ਲਾਲੋ ਜੀ ਦੀ ਰੋਟੀ ਅਤੇ ਦੂਜੇ ਹੱਥ ਵਿੱਚ ਮਲਿਕ ਭਾਗੋ ਦਾ ਅਮੀਰ ਭੋਜਨ ਲੈ ਕੇ ਨਿਚੋੜਦੇ ਹਨ। ਭਾਈ ਲਾਲੋ ਜੀ ਦੀ ਰੋਟੀ ਵਿੱਚੋਂ ਦੁੱਧ ਚੋਂਦਾ ਹੈ। ਮਲਿਕ ਭਾਗੋ ਦੇ ਅਮੀਰ ਭੋਜਨ ਵਿੱਚੋਂ ਲਹੂ ਚੋਂਦਾ ਹੈ, ਕਿਉਂਕਿ ਉਹ ਗਰੀਬਾਂ ਨਾਲ ਬੇਇਨਸਾਫ਼ੀ ਕਰਕੇ ਲਿਆ ਗਿਆ ਸੀ।"
         },
         "textGentle": {
-          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Malik Bhago's rich food had been taken unfairly from poor people."
+          "en": "Malik Bhago is angry and asks why Guru Ji chose a carpenter's plain bread. Guru Ji takes Bhai Lalo's roti in one hand and Malik Bhago's rich food in the other, and presses them. Milk drips from Bhai Lalo's roti. Malik Bhago's rich food had been taken unfairly from poor people.",
+          "hi": "मलिक भागो नाराज़ होकर पूछता है कि गुरु जी ने एक बढ़ई की सादी रोटी क्यों चुनी। गुरु जी एक हाथ में भाई लालो की रोटी और दूसरे हाथ में मलिक भागो का अमीर भोजन लेकर दबाते हैं। भाई लालो की रोटी से दूध टपकता है। मलिक भागो का अमीर भोजन गरीबों से अन्याय करके लिया गया था।",
+          "pa": "ਮਲਿਕ ਭਾਗੋ ਗੁੱਸੇ ਵਿੱਚ ਪੁੱਛਦਾ ਹੈ ਕਿ ਗੁਰੂ ਜੀ ਨੇ ਇੱਕ ਤਰਖਾਣ ਦੀ ਸਾਦੀ ਰੋਟੀ ਕਿਉਂ ਚੁਣੀ। ਗੁਰੂ ਜੀ ਇੱਕ ਹੱਥ ਵਿੱਚ ਭਾਈ ਲਾਲੋ ਜੀ ਦੀ ਰੋਟੀ ਅਤੇ ਦੂਜੇ ਹੱਥ ਵਿੱਚ ਮਲਿਕ ਭਾਗੋ ਦਾ ਅਮੀਰ ਭੋਜਨ ਲੈ ਕੇ ਨਿਚੋੜਦੇ ਹਨ। ਭਾਈ ਲਾਲੋ ਜੀ ਦੀ ਰੋਟੀ ਵਿੱਚੋਂ ਦੁੱਧ ਚੋਂਦਾ ਹੈ। ਮਲਿਕ ਭਾਗੋ ਦਾ ਅਮੀਰ ਭੋਜਨ ਗਰੀਬਾਂ ਨਾਲ ਬੇਇਨਸਾਫ਼ੀ ਕਰਕੇ ਲਿਆ ਗਿਆ ਸੀ।"
         },
         "choice": {
           "question": {
-            "en": "What did the milk from the roti show?"
+            "en": "What did the milk from the roti show?",
+            "hi": "रोटी से निकले दूध ने क्या दिखाया?",
+            "pa": "ਰੋਟੀ ਵਿੱਚੋਂ ਨਿਕਲੇ ਦੁੱਧ ਨੇ ਕੀ ਦਿਖਾਇਆ?"
           },
           "options": [
             {
               "text": {
-                "en": "That Bhai Lalo kept a cow"
+                "en": "That Bhai Lalo kept a cow",
+                "hi": "कि भाई लालो के पास एक गाय थी",
+                "pa": "ਕਿ ਭਾਈ ਲਾਲੋ ਜੀ ਕੋਲ ਇੱਕ ਗਾਂ ਸੀ"
               },
               "correct": false,
               "feedback": {
-                "en": "It was a sign, not cooking! Think about how the roti was earned."
+                "en": "It was a sign, not cooking! Think about how the roti was earned.",
+                "hi": "यह एक निशानी थी, खाना पकाना नहीं! सोचो, रोटी कैसे कमाई गई थी।",
+                "pa": "ਇਹ ਇੱਕ ਨਿਸ਼ਾਨੀ ਸੀ, ਖਾਣਾ ਪਕਾਉਣਾ ਨਹੀਂ! ਸੋਚੋ, ਰੋਟੀ ਕਿਵੇਂ ਕਮਾਈ ਗਈ ਸੀ।"
               }
             },
             {
               "text": {
-                "en": "That the roti was earned honestly"
+                "en": "That the roti was earned honestly",
+                "hi": "कि रोटी ईमानदारी से कमाई गई थी",
+                "pa": "ਕਿ ਰੋਟੀ ਇਮਾਨਦਾਰੀ ਨਾਲ ਕਮਾਈ ਗਈ ਸੀ"
               },
               "correct": true,
               "feedback": {
-                "en": "Yes. Food earned by honest work is pure, like milk."
+                "en": "Yes. Food earned by honest work is pure, like milk.",
+                "hi": "हाँ। ईमानदार मेहनत से कमाया भोजन दूध की तरह शुद्ध होता है।",
+                "pa": "ਹਾਂ। ਇਮਾਨਦਾਰ ਕਿਰਤ ਨਾਲ ਕਮਾਇਆ ਭੋਜਨ ਦੁੱਧ ਵਾਂਗ ਸ਼ੁੱਧ ਹੁੰਦਾ ਹੈ।"
               }
             }
           ]
         },
-        "image": "assets/scenes/sakhis-01-bhai-lalo/s4.svg"
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s4.svg",
+        "audioGentle": {
+          "en": "audio/en/sakhis-01-bhai-lalo-s4-gentle.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s4-gentle.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s4-gentle.mp3"
+        }
       },
       {
         "id": "s5",
         "art": "rive/sakhis/lalo.riv",
         "artState": "saidpur_dawn",
         "audio": {
-          "en": "audio/en/sakhis-01-bhai-lalo-s5.mp3"
+          "en": "audio/en/sakhis-01-bhai-lalo-s5.mp3",
+          "hi": "audio/hi/sakhis-01-bhai-lalo-s5.mp3",
+          "pa": "audio/pa/sakhis-01-bhai-lalo-s5.mp3"
         },
         "text": {
-          "en": "Malik Bhago understands. He asks for forgiveness and promises to earn his living honestly and share with people in need."
+          "en": "Malik Bhago understands. He asks for forgiveness and promises to earn his living honestly and share with people in need.",
+          "hi": "मलिक भागो समझ जाता है। वह माफ़ी माँगता है और वादा करता है कि वह ईमानदारी से कमाएगा और ज़रूरतमंदों के साथ बाँटेगा।",
+          "pa": "ਮਲਿਕ ਭਾਗੋ ਸਮਝ ਜਾਂਦਾ ਹੈ। ਉਹ ਮਾਫ਼ੀ ਮੰਗਦਾ ਹੈ ਅਤੇ ਵਾਅਦਾ ਕਰਦਾ ਹੈ ਕਿ ਉਹ ਇਮਾਨਦਾਰੀ ਨਾਲ ਕਮਾਏਗਾ ਅਤੇ ਲੋੜਵੰਦਾਂ ਨਾਲ ਵੰਡ ਕੇ ਛਕੇਗਾ।"
         },
         "image": "assets/scenes/sakhis-01-bhai-lalo/s5.svg"
       }
@@ -290,14 +394,20 @@
       "cardId": "lalo-roti",
       "value": {
         "name": {
-          "en": "Honest work"
+          "en": "Honest work",
+          "hi": "ईमानदार मेहनत",
+          "pa": "ਕਿਰਤ ਕਰਨੀ"
         },
         "meaning": {
-          "en": "Kirat karni: earning by honest work"
+          "en": "Kirat karni: earning by honest work",
+          "hi": "किरत करनी: ईमानदार मेहनत से कमाना",
+          "pa": "ਕਿਰਤ ਕਰਨੀ: ਇਮਾਨਦਾਰੀ ਨਾਲ ਮਿਹਨਤ ਕਰਕੇ ਕਮਾਉਣਾ"
         }
       },
       "talkPrompt": {
-        "en": "What is something you earned by working hard?"
+        "en": "What is something you earned by working hard?",
+        "hi": "ऐसी कौन सी चीज़ है जो तुमने मेहनत करके पाई?",
+        "pa": "ਕਿਹੜੀ ਚੀਜ਼ ਹੈ ਜੋ ਤੁਸੀਂ ਮਿਹਨਤ ਕਰਕੇ ਹਾਸਲ ਕੀਤੀ?"
       },
       "stars": 40
     }
