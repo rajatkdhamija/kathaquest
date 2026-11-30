@@ -1,5 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  }
-}
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"kathaquest-7a252","appId":"1:1055974835043:android:106aa72342f1c6244f0956","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"kathaquest-7a252","appId":"1:1055974835043:ios:dd87773169f824304f0956","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"kathaquest-7a252","configurations":{"android":"1:1055974835043:android:106aa72342f1c6244f0956","ios":"1:1055974835043:ios:dd87773169f824304f0956"}}}}}}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1055974835043",
+    "project_id": "kathaquest-7a252",
+    "storage_bucket": "kathaquest-7a252.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1055974835043:android:106aa72342f1c6244f0956",
+        "android_client_info": {
+          "package_name": "com.moonpipstudio.kathaquest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACnKg16w-HT85V8F0fJKiTvw_UnqmVhbg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

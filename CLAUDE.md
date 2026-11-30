@@ -11,7 +11,7 @@ Visual and UX reference: `prototype/index.html` (open in a browser, "Katha Quest
 - Android applicationId: `com.moonpipstudio.kathaquest`
 - iOS bundle identifier: `com.moonpipstudio.kathaquest`
 - Flutter create command: `flutter create --org com.moonpipstudio --project-name kathaquest .`
-- Firebase project id: `moonpip-kathaquest`
+- Firebase project id: `kathaquest-7a252` (created in the console as "kathaquest"; project ids cannot be changed)
 - Support email: support@moonpipstudio.com
 - Privacy policy URL: https://moonpipstudio.com/kathaquest/privacy
 - The package name cannot be changed after the first Play Store upload. Never change it.

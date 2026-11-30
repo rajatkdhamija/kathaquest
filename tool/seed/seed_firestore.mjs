@@ -3,8 +3,8 @@
 //
 //   cd tool/seed && npm install
 //   gcloud auth application-default login   (as the studio account)
-//   GOOGLE_CLOUD_QUOTA_PROJECT=moonpip-kathaquest node seed_firestore.mjs            (all kinds)
-//   GOOGLE_CLOUD_QUOTA_PROJECT=moonpip-kathaquest node seed_firestore.mjs chapters   (one kind)
+//   GOOGLE_CLOUD_QUOTA_PROJECT=kathaquest-7a252 node seed_firestore.mjs            (all kinds)
+//   GOOGLE_CLOUD_QUOTA_PROJECT=kathaquest-7a252 node seed_firestore.mjs chapters   (one kind)
 //
 // Chapters upload whether or not they are reviewed; release builds of the app
 // only show chapters with reviewedBy and reviewedOn set.
@@ -19,7 +19,7 @@ const KINDS = ['realms', 'chapters', 'cards'];
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const kinds = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 
-initializeApp({ credential: applicationDefault(), projectId: process.env.FIREBASE_PROJECT ?? 'moonpip-kathaquest' });
+initializeApp({ credential: applicationDefault(), projectId: process.env.FIREBASE_PROJECT ?? 'kathaquest-7a252' });
 const db = getFirestore();
 
 for (const kind of kinds.length > 0 ? kinds : KINDS) {

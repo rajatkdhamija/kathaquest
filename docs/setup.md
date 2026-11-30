@@ -3,38 +3,17 @@
 The app runs without Firebase: it keeps everything on the device and shows
 "Saving on this device" on the quest map in debug builds. These steps connect it.
 
-## 1. Firebase project
+## 1. Firebase project (`kathaquest-7a252`)
 
-1. In the Firebase console (signed in as the studio account), create the project
-   `moonpip-kathaquest`. Turn Google Analytics on, then in its settings turn off
-   ad ID collection and Google signals (kids app).
-2. Build › Authentication › Sign-in method: enable **Anonymous**.
-3. Build › Firestore Database: create it in production mode, region `asia-south1`
-   (India is the main market) or `nam5` if most families are abroad.
-4. Build › Storage: enable it in the same region.
-5. Connect the app (from this folder):
+Done:
+- Android and iOS apps registered (`flutterfire configure`), config files committed.
+- Firestore `(default)` database in `asia-south1` (Mumbai), rules deployed
+  (`firebase deploy --only firestore:rules`).
+- Seed content uploaded (`tool/seed`: `GOOGLE_CLOUD_QUOTA_PROJECT=kathaquest-7a252 node seed_firestore.mjs`).
 
-   ```sh
-   dart pub global activate flutterfire_cli
-   flutterfire configure --project=moonpip-kathaquest --platforms=android,ios \
-     --android-package-name=com.moonpipstudio.kathaquest --ios-bundle-id=com.moonpipstudio.kathaquest
-   ```
-
-   This replaces `lib/firebase_options.dart` and adds `google-services.json` and
-   `GoogleService-Info.plist`.
-6. Run the app. In a debug build the quest map should now say "Signed in to Firebase",
-   and Authentication › Users shows one anonymous user.
-
-7. Publish the Firestore rules and upload the seed stories:
-
-   ```sh
-   firebase deploy --only firestore:rules
-   cd tool/seed && npm install
-   gcloud auth application-default login        # as the studio account
-   GOOGLE_CLOUD_QUOTA_PROJECT=moonpip-kathaquest node seed_firestore.mjs
-   ```
-
-   The quest map (debug builds) shows "Content: 5 realms, 2 chapters, 2 cards".
+Still to do in the console (cannot be done from the CLI without upgrading to Identity Platform):
+- Build › Authentication › **Get started**, then Sign-in method › **Anonymous** › Enable.
+  Until then the app keeps working on device storage and says so on the quest map (debug builds).
 
 App Check, Crashlytics, Remote Config and Analytics are added in later build steps.
 
