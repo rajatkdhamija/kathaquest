@@ -9,7 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/services/audio_service.dart';
 import '../core/services/auth_service.dart';
+import '../core/services/media_resolver.dart';
 import '../core/storage/key_value_store.dart';
 import '../features/content/data/content_repository.dart';
 import '../firebase_options.dart';
@@ -37,6 +39,7 @@ Future<void> bootstrap() async {
       overrides: [
         environmentProvider.overrideWithValue(AppEnvironment(firebaseReady: firebaseReady)),
         keyValueStoreProvider.overrideWithValue(store),
+        audioServiceProvider.overrideWithValue(JustAudioService(BundledMediaResolver())),
         accountProvider.overrideWith((ref) => _signIn(store, firebaseReady: firebaseReady)),
         contentRepositoryProvider.overrideWithValue(
           firebaseReady

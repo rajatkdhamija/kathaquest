@@ -50,7 +50,8 @@
               }
             }
           ]
-        }
+        },
+        "image": "assets/scenes/ramayana-04-setu/s1.svg"
       },
       {
         "id": "s2",
@@ -64,7 +65,8 @@
         },
         "textGentle": {
           "en": "Ram prays to the ocean for three days. Then Samudra, the god of the ocean, rises from the waves. \"Nala can build a bridge,\" he says, \"and I will hold up every stone.\""
-        }
+        },
+        "image": "assets/scenes/ramayana-04-setu/s2.svg"
       },
       {
         "id": "s3",
@@ -75,7 +77,8 @@
         },
         "text": {
           "en": "The vanaras carry rocks and whole trees to the sea, and Nala shows them where each one goes. In many tellings they write Ram's name on every stone, and the stones float."
-        }
+        },
+        "image": "assets/scenes/ramayana-04-setu/s3.svg"
       },
       {
         "id": "s4",
@@ -120,7 +123,8 @@
               }
             }
           ]
-        }
+        },
+        "image": "assets/scenes/ramayana-04-setu/s4.svg"
       },
       {
         "id": "s5",
@@ -131,7 +135,8 @@
         },
         "text": {
           "en": "In five days the bridge reaches all the way to Lanka. The whole army walks across the sea, ready to bring Sita home."
-        }
+        },
+        "image": "assets/scenes/ramayana-04-setu/s5.svg"
       }
     ],
     "reward": {
@@ -176,7 +181,8 @@
         },
         "text": {
           "en": "Guru Nanak Dev Ji and his companion Bhai Mardana come to the town of Saidpur. Guru Ji stays in the small home of Bhai Lalo, a carpenter who earns his living by honest, hard work."
-        }
+        },
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s1.svg"
       },
       {
         "id": "s2",
@@ -187,7 +193,8 @@
         },
         "text": {
           "en": "Malik Bhago, a rich official of the town, is holding a grand feast. He invites every holy person in Saidpur, and he sends an invitation to Guru Ji too."
-        }
+        },
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s2.svg"
       },
       {
         "id": "s3",
@@ -223,7 +230,8 @@
               }
             }
           ]
-        }
+        },
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s3.svg"
       },
       {
         "id": "s4",
@@ -262,7 +270,8 @@
               }
             }
           ]
-        }
+        },
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s4.svg"
       },
       {
         "id": "s5",
@@ -273,7 +282,8 @@
         },
         "text": {
           "en": "Malik Bhago understands. He asks for forgiveness and promises to earn his living honestly and share with people in need."
-        }
+        },
+        "image": "assets/scenes/sakhis-01-bhai-lalo/s5.svg"
       }
     ],
     "reward": {

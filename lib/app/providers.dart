@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/services/audio_service.dart';
+import '../core/services/media_resolver.dart';
 import '../core/storage/key_value_store.dart';
 import '../features/content/data/content_repository.dart';
 import '../features/content/domain/content_models.dart';
@@ -36,3 +38,7 @@ final contentRepositoryProvider = Provider<ContentRepository>((ref) => BundledCo
 
 /// Every realm, chapter and card. Refresh with `ref.invalidate(contentProvider)`.
 final contentProvider = FutureProvider<ContentLibrary>((ref) => ref.watch(contentRepositoryProvider).load());
+
+final mediaResolverProvider = Provider<MediaResolver>((ref) => BundledMediaResolver());
+
+final audioServiceProvider = Provider<AudioService>((ref) => _notOverridden('audioServiceProvider'));

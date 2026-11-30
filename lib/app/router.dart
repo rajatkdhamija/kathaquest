@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/cards/presentation/cards_screen.dart';
 import '../features/parent_settings/presentation/parent_settings_screen.dart';
 import '../features/quest_map/presentation/quest_map_screen.dart';
+import '../features/story_player/presentation/chapter_player_screen.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 
@@ -24,6 +25,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [GoRoute(path: Routes.parent, builder: (context, state) => const ParentSettingsScreen())],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/chapter/:id',
+        builder: (context, state) => ChapterPlayerScreen(chapterId: state.pathParameters['id']!),
       ),
     ],
   );

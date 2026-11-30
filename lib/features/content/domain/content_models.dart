@@ -149,6 +149,7 @@ final class Scene {
     required this.art,
     required this.artState,
     required this.audio,
+    this.image,
     required this.text,
     required this.textGentle,
     this.choice,
@@ -160,6 +161,7 @@ final class Scene {
       id: _string(json, 'id'),
       art: _string(json, 'art'),
       artState: _optionalString(json, 'artState'),
+      image: _optionalString(json, 'image'),
       audio: _text(json, 'audio', required: false),
       text: _text(json, 'text'),
       textGentle: _text(json, 'textGentle', required: false),
@@ -172,6 +174,9 @@ final class Scene {
   /// Rive file (or image) for the scene, and the state to play in it.
   final String art;
   final String? artState;
+
+  /// A still picture (bundled `assets/...svg`) shown until the Rive scene exists.
+  final String? image;
 
   /// Narration audio Storage paths per language.
   final LocalizedText audio;
